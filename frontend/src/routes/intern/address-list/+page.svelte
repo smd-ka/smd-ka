@@ -1,9 +1,8 @@
-<!-- @migration-task Error while migrating Svelte code: `<a>` cannot be a descendant of `<a>`. The browser will 'repair' the HTML (by moving, removing, or inserting elements) which breaks Svelte's assumptions about the structure of your components.
-https://svelte.dev/e/node_invalid_placement -->
 <script lang="ts">
 	import type { User } from '$lib/models';
 	import { pb } from '$lib/pocketbase';
 	import { onMount } from 'svelte';
+	import BlockLink from '$lib/components/BlockLink.svelte';
 	import defaultAvatar from '$lib/assets/user_default.png';
 	import {
 		faBirthdayCake,
@@ -237,7 +236,7 @@ https://svelte.dev/e/node_invalid_placement -->
 			{@const fullName = `${record.name.trim()} ${record.surname.trim()}`}
 			{@const phoneHref = telHref(record.phonenumber)}
 			{@const signalLink = signalHref(record.phonenumber)}
-			<a class="!no-underline" href={`/intern/address-list/person/${record.id}`}>
+			<BlockLink class="!no-underline cursor-pointer">
 				<div
 					class=" grid grid-cols-[3rem_1fr_1rem_1rem] items-center gap-4 rounded-md bg-slate-100 px-4 py-2 md:grid-cols-[3rem_3fr_2fr_1rem] md:text-lg xl:grid-cols-[3rem_3fr_2fr_2fr_1rem]"
 				>
@@ -248,7 +247,12 @@ https://svelte.dev/e/node_invalid_placement -->
 					/>
 					<div>
 						<span class="text-xl">
-							{fullName}
+							<a
+								data-main-link
+								href={`/intern/address-list/person/${record.id}`}
+							>
+								{fullName}
+							</a>
 						</span>
 						{#if record.alumni}
 							<span class="text-sm text-gray-500"> (Alumni) </span>
@@ -317,7 +321,7 @@ https://svelte.dev/e/node_invalid_placement -->
 
 					<Fa icon={faChevronRight} />
 				</div>
-			</a>
+			</BlockLink>
 		{/each}
 	{/if}
 </main>
