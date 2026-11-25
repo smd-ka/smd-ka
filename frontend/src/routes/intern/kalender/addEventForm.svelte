@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { run, preventDefault } from 'svelte/legacy';
+	import { preventDefault } from 'svelte/legacy';
 
 	import DateTimeInput from '$lib/components/forms/DateTimeInput.svelte';
 	import TextArea from '$lib/components/forms/TextArea.svelte';
@@ -27,20 +27,21 @@
 	let error = $state(undefined);
 
 	// Set the preview image from duplicateEvent when it changes
-	run(() => {
-		if ($_duplicateEvent?.image) {
+	$effect(() => {
+		const duplicateEvent = $_duplicateEvent;
+		if (duplicateEvent?.image) {
 			src = pb.files.getUrl(
 				{
-					collectionId: $_duplicateEvent.collectionId,
-					collectionName: $_duplicateEvent.collectionName,
-					id: $_duplicateEvent.id
+					collectionId: duplicateEvent.collectionId,
+					collectionName: duplicateEvent.collectionName,
+					id: duplicateEvent.id
 				},
-				$_duplicateEvent.image
+				duplicateEvent.image
 			);
 			fetch(src)
 				.then((res) => res.blob())
 				.then((blob) => {
-					image = new File([blob], $_duplicateEvent.image, { type: blob.type });
+					image = new File([blob], duplicateEvent.image, { type: blob.type });
 				});
 		} else if (!image) {
 			// Only clear src if no new image is selected

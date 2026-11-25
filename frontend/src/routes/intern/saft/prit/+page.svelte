@@ -1,27 +1,17 @@
 <script lang="ts">
-	import { run } from 'svelte/legacy';
-
 	import { faSearch } from '@fortawesome/free-solid-svg-icons';
 	import { _postImages } from '../list/+page';
 	import Fa from 'svelte-fa';
 	import { PUBLIC_SEMESTER } from '$env/static/public';
 
 	let { data } = $props();
-	let filteredList = $state(data.list);
 	let search = $state('');
 
-	function handleSearch(searchTerm: string) {
-		if (!filteredList) return;
-		searchTerm = searchTerm.toLocaleLowerCase();
-		filteredList = data.list.filter((record) => {
-			if (searchTerm === '') return true;
-			return record.name.toLowerCase().includes(searchTerm);
-		});
-	}
-
-	run(() => {
-		handleSearch(search);
-	});
+	let filteredList = $derived(
+		search === ''
+			? data.list
+			: data.list.filter((record) => record.name.toLowerCase().includes(search.toLowerCase()))
+	);
 </script>
 
 <main class="container mx-auto my-6 px-4">

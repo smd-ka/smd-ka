@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { run, preventDefault } from 'svelte/legacy';
+	import { preventDefault } from 'svelte/legacy';
 
 	import { dev } from '$app/environment';
 	import { pb } from '$lib/pocketbase';
@@ -33,8 +33,8 @@
 
 	let { data } = $props();
 
-	let filteredList = $state(data.list);
 	let filter: SaftRegistrationFilter = $state('all');
+	let filteredList = $derived(_filterSaftRegistrations(filter, data.list));
 
 	let paidError: string[] = $state([]);
 	/** flip the key to retrigger the error block */
@@ -45,12 +45,7 @@
 	}
 	function resetPaidError(id: string) {
 		paidError = paidError.filter((x) => x !== id);
-		filteredList = _filterSaftRegistrations(filter, data.list);
 	}
-
-	run(() => {
-		filteredList = _filterSaftRegistrations(filter, data.list);
-	});
 
 	console.log(data);
 

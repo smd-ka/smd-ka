@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { run, preventDefault } from 'svelte/legacy';
+	import { preventDefault } from 'svelte/legacy';
 
 	import { pb } from '$lib/pocketbase';
 	import DateTimeInput from '$lib/components/forms/DateTimeInput.svelte';
@@ -107,7 +107,7 @@
 		checkForChanges();
 	};
 
-	run(() => {
+	$effect(() => {
 		if (shownEvent?.image) {
 			src = pb.files.getUrl(
 				{
@@ -123,7 +123,7 @@
 	});
 
 	// Re-initialize tracking when shownEvent changes
-	run(() => {
+	$effect(() => {
 		if (shownEvent && formElement) {
 			setTimeout(() => initializeFormTracking(), 0);
 		}
