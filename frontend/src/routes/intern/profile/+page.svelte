@@ -1,6 +1,4 @@
 <script lang="ts">
-	import { preventDefault } from 'svelte/legacy';
-
 	import { getAvatarUrl, pb } from '$lib/pocketbase';
 	import defaultAvatar from '$lib/assets/user_default.png';
 	import { faPencil, faTrash } from '@fortawesome/free-solid-svg-icons';
@@ -99,7 +97,10 @@
 		</div>
 	{/if}
 
-	<form id="form" onsubmit={preventDefault(updateProfile)} class="grid gap-4 px-4 md:grid-cols-2">
+	<form id="form" onsubmit={async (e) => {
+			e.preventDefault();
+			await updateProfile();
+		}} class="grid gap-4 px-4 md:grid-cols-2">
 		<div class="flex flex-col items-center">
 			<label for="avatar" class="w-32 rounded-full hover:cursor-pointer">
 				<div class="relative">

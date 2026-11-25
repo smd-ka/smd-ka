@@ -1,6 +1,4 @@
 <script lang="ts">
-	import { stopPropagation } from 'svelte/legacy';
-
 	import type { NavTab } from '$lib/components/navigation/types';
 	import NavbarTab from '$lib/components/navigation/NavbarTab.svelte';
 	import NavlistGroup from '$lib/components/navigation/NavlistGroup.svelte';
@@ -229,7 +227,10 @@
 			<div class="flex items-center gap-2 text-white lg:hidden">
 				<button
 					class="text-3xl md:text-4xl"
-					onclick={stopPropagation(() => (showMenu = !showMenu))}
+					onclick={(e) => {
+									e.stopPropagation();
+									showMenu = !showMenu;
+								}}
 				>
 					{#if showMenu}
 						<div in:blur>

@@ -1,6 +1,4 @@
 <script lang="ts">
-	import { preventDefault } from 'svelte/legacy';
-
 	import { pb } from '$lib/pocketbase';
 	import DateTimeInput from '$lib/components/forms/DateTimeInput.svelte';
 	import TextArea from '$lib/components/forms/TextArea.svelte';
@@ -204,7 +202,10 @@
 	class="grid gap-4 md:grid-cols-2"
 	id="form"
 	bind:this={formElement}
-	onsubmit={preventDefault(updateEvent)}
+	onsubmit={async (e) => {
+			e.preventDefault();
+			await updateEvent();
+		}}
 	oninput={handleInputChange}
 	onchange={handleInputChange}
 	use:initializeFormTracking

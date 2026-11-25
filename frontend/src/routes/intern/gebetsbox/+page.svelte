@@ -1,6 +1,4 @@
 <script lang="ts">
-	import { preventDefault } from 'svelte/legacy';
-
 	import TextArea from '$lib/components/forms/TextArea.svelte';
 	import { pb } from '$lib/pocketbase';
 	import loadingSpinner from '$lib/assets/loading_spinner_white.gif';
@@ -11,6 +9,7 @@
 	let loading = $state(false);
 
 	async function issueForm(event: Event) {
+		event.preventDefault();
 		loading = true;
 		error = false;
 		const form = document.getElementById('form') as HTMLFormElement;
@@ -62,7 +61,7 @@
 	</section>
 
 	<section id="form-section" class="pt-24 xl:px-80">
-		<form id="form" class="flex flex-col gap-6" onsubmit={preventDefault(issueForm)}>
+		<form id="form" class="flex flex-col gap-6" onsubmit={issueForm}>
 			<TextArea name="message" label="Deine Nachricht" required />
 			{#if error}
 				<p class="text-red-500">Es ist ein Fehler aufgetreten. Bitte versuche es erneut.</p>

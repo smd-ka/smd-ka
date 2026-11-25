@@ -1,6 +1,4 @@
 <script lang="ts">
-	import { preventDefault } from 'svelte/legacy';
-
 	import Saos from 'saos';
 	import header from '$lib/assets/pages/home/schloss.jpg';
 	import { faArrowDown, faChevronRight } from '@fortawesome/free-solid-svg-icons';
@@ -28,6 +26,7 @@
 	let { data }: Props = $props();
 
 	async function sendMail(event: Event) {
+		event.preventDefault();
 		loading = true;
 		error = false;
 		const form = document.getElementById('form') as HTMLFormElement;
@@ -119,7 +118,7 @@
 	<div class="flex flex-col gap-8 px-4 xl:px-80">
 		<h1 class="pb-0">schreib uns</h1>
 		<h2 class="flex items-center justify-end gap-2">Hier <Fa icon={faArrowDown}></Fa></h2>
-		<form id="form" class="flex flex-col gap-6" onsubmit={preventDefault(sendMail)}>
+		<form id="form" class="flex flex-col gap-6" onsubmit={sendMail}>
 			<TextInput name="name" label="Name" required />
 			<TextInput name="subject" label="Betreff" required />
 			<EmailInput name="email" label="Deine E-Mail-Addresse" required />

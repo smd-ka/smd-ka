@@ -1,6 +1,4 @@
 <script lang="ts">
-	import { preventDefault } from 'svelte/legacy';
-
 	import DateTimeInput from '$lib/components/forms/DateTimeInput.svelte';
 	import TextArea from '$lib/components/forms/TextArea.svelte';
 	import TextInput from '$lib/components/forms/TextInput.svelte';
@@ -99,7 +97,10 @@
 	{/if}
 	<div class="pb-2">Mit * markierte Felder sind Pflichtfelder.</div>
 
-	<form class="grid gap-4 md:grid-cols-2" id="form" onsubmit={preventDefault(createEvent)}>
+	<form class="grid gap-4 md:grid-cols-2" id="form" onsubmit={async (e) => {
+			e.preventDefault();
+			await createEvent();
+		}}>
 		{#if error}
 			<div class="col-span-full">
 				<h3>Es ist ein Fehler aufgetreten:</h3>

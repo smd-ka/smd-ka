@@ -1,6 +1,4 @@
 <script lang="ts">
-	import { preventDefault } from 'svelte/legacy';
-
 	import { goto } from '$app/navigation';
 	import { pb } from '$lib/pocketbase';
 	import loadingSpinner from '$lib/assets/loading_spinner_white.gif';
@@ -22,6 +20,7 @@
 	const convert = (str: string) => str.toLocaleLowerCase().replace(/[^\w]/gi, '');
 
 	const register = async (event: Event) => {
+		event.preventDefault();
 		const form = document.getElementById('form') as HTMLFormElement;
 		let formData = new FormData(form);
 		const email = formData.get('email')?.toString() || '';
@@ -69,7 +68,7 @@
 	<form
 		id="form"
 		class=" mt-8 grid w-full max-w-[28rem] gap-4 p-8 md:rounded-md md:border"
-		onsubmit={preventDefault(register)}
+		onsubmit={register}
 	>
 		<div class="flex justify-center text-7xl">
 			<Fa icon={faRightToBracket} />

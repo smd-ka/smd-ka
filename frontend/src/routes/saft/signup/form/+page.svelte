@@ -1,6 +1,4 @@
 <script lang="ts">
-	import { preventDefault } from 'svelte/legacy';
-
 	import InputField from '$lib/components/forms/TextInput.svelte';
 	import loadingSpinner from '$lib/assets/loading_spinner.gif';
 	import loadingSpinnerWhite from '$lib/assets/loading_spinner_white.gif';
@@ -129,7 +127,10 @@
 						Schön, dass du dabei bist {pb.authStore.model?.name}!
 					</p>
 				{/if}
-				<form id="form" class="my-4 flex flex-col gap-4" onsubmit={preventDefault(signup)}>
+				<form id="form" class="my-4 flex flex-col gap-4" onsubmit={async (e) => {
+									e.preventDefault();
+									await signup();
+								}}>
 					<!-- Section for users that are not logged in -->
 					{#if !loggedIn}
 						<h3>Und du bist?</h3>
