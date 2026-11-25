@@ -123,7 +123,7 @@
 
 		<div>
 			<DateTimeInput
-				value={$_duplicateEvent?.start_date_time}
+				initialValue={$_duplicateEvent?.start_date_time}
 				required
 				name="start_date_time"
 				disabled={loading}
@@ -135,7 +135,7 @@
 			</b>
 		</div>
 		<DateTimeInput
-			value={$_duplicateEvent?.end_date_time}
+			initialValue={$_duplicateEvent?.end_date_time}
 			required
 			name="end_date_time"
 			disabled={loading}>Datum und Uhrzeit (Ende)*</DateTimeInput

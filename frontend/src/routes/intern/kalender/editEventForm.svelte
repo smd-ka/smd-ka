@@ -230,7 +230,7 @@
 
 	<div>
 		<DateTimeInput
-			value={shownEvent.start_date_time}
+			initialValue={shownEvent.start_date_time}
 			required
 			name="start_date_time"
 			disabled={loading}
@@ -242,7 +242,7 @@
 		</b>
 	</div>
 
-	<DateTimeInput value={shownEvent.end_date_time} required name="end_date_time" disabled={loading}>
+	<DateTimeInput initialValue={shownEvent.end_date_time} required name="end_date_time" disabled={loading}>
 		Datum und Uhrzeit (Ende)*
 	</DateTimeInput>
 	<TextInput value={shownEvent.location} name="location" label="Ort" disabled={loading} />

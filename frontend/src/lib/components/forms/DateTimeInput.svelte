@@ -1,12 +1,9 @@
 <script lang="ts">
-	import { run } from 'svelte/legacy';
-
 	import dayjs from 'dayjs';
 
-	let formattedValue = $state('');
 	interface Props {
 		disabled?: boolean;
-		value: Date | string | undefined;
+		initialValue?: Date | string;
 		label?: string;
 		required?: boolean;
 		id?: string;
@@ -16,25 +13,23 @@
 
 	let {
 		disabled = false,
-		value,
+		initialValue,
 		label = '',
 		required = false,
 		id = '',
 		name = '',
 		children
 	}: Props = $props();
-	run(() => {
-		if (!value) {
-			formattedValue = '';
-		} else {
-			formattedValue = dayjs(value).format('YYYY-MM-DDTHH:mm');
-		}
-	});
+
+	// <input type="datetime-local"> needs exactly 'YYYY-MM-DDTHH:mm'
+	const formattedInitialValue = $derived(
+		initialValue ? dayjs(initialValue).format('YYYY-MM-DDTHH:mm') : ''
+	);
 </script>
 
 <div class="relative">
 	<input
-		bind:value={formattedValue}
+		value={formattedInitialValue}
 		class="peer w-full rounded-md border-2 p-3"
 		placeholder={label}
 		{name}
