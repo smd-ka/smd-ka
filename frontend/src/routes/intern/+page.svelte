@@ -25,7 +25,7 @@
 	let isPritTeam = pb.authStore.model?.roles.includes(PRIT_RESPONSABLE);
 	let isRegiokonCoordinator = pb.authStore.model?.roles.includes(REGIOKON_COORDINATOR);
 
-	let loading = false;
+	let loading = $state(false);
 </script>
 
 <main class="container mx-auto flex flex-col gap-8 py-20 pt-8">
@@ -160,7 +160,7 @@
 
 		<div class="tile">
 			<button
-				on:click={async () => {
+				onclick={async () => {
 					loading = true;
 					await logout();
 					loading = false;

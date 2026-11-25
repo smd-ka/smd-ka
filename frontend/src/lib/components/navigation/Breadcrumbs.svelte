@@ -2,7 +2,12 @@
 	import Fa from 'svelte-fa';
 	import { faChevronRight } from '@fortawesome/free-solid-svg-icons';
 
-	export let crumbs: Array<[string, string]> = [];
+	interface Props {
+		crumbs?: Array<[string, string]>;
+		children?: import('svelte').Snippet;
+	}
+
+	let { crumbs = [], children }: Props = $props();
 </script>
 
 <nav class="container mx-auto flex justify-between px-4 py-4">
@@ -16,5 +21,5 @@
 			</li>
 		{/each}
 	</ol>
-	<slot />
+	{@render children?.()}
 </nav>

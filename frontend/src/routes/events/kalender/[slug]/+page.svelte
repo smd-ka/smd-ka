@@ -6,7 +6,11 @@
 	import { formatEventDateRange, getEventImageSrc } from '$lib/calendar';
 	import Fa from 'svelte-fa';
 
-	export let data: PageData;
+	interface Props {
+		data: PageData;
+	}
+
+	let { data }: Props = $props();
 	const startDateTime = new Date(data.event.start_date_time);
 	const endDateTime = data.event.end_date_time ? new Date(data.event.end_date_time) : undefined;
 </script>

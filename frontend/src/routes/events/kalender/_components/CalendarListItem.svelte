@@ -3,7 +3,11 @@
 	import { formatEventDateRange, getEventImageSrc } from '$lib/calendar';
 	import type { CalendarEvent } from '$lib/models';
 
-	export let event: CalendarEvent;
+	interface Props {
+		event: CalendarEvent;
+	}
+
+	let { event }: Props = $props();
 </script>
 
 <div class="flex flex-col items-center lg:px-8">

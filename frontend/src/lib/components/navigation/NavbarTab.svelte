@@ -1,6 +1,5 @@
 <script lang="ts">
-	// args
-	export let tab: NavTab;
+	
 
 	import { faChevronDown } from '@fortawesome/free-solid-svg-icons';
 	import { page } from '$app/stores';
@@ -11,9 +10,15 @@
 	// backend
 	import { currentUser } from '$lib/pocketbase';
 	import Fa from 'svelte-fa';
+	interface Props {
+		// args
+		tab: NavTab;
+	}
 
-	let fTab;
-	$: fTab = inferNavTab($currentUser, tab);
+	let { tab }: Props = $props();
+
+	let fTab = $derived(inferNavTab($currentUser, tab));
+	
 </script>
 
 {#if fTab !== null}

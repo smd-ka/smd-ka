@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { preventDefault } from 'svelte/legacy';
+
 	import { getAvatarUrl, pb } from '$lib/pocketbase';
 	import defaultAvatar from '$lib/assets/user_default.png';
 	import { faPencil, faTrash } from '@fortawesome/free-solid-svg-icons';
@@ -25,13 +27,13 @@
 	const churchOptions = Object.entries(church).map(([key, label]) => ({ label, value: key }));
 
 	// Ensure church is an iterable array for Svelte {#each}
-	let src = getAvatarUrl();
+	let src = $state(getAvatarUrl());
 
-	let loading = false;
+	let loading = $state(false);
 	let removingProfilePicture = false;
 	let profilePicture: undefined | File = undefined;
 
-	let afterRegistration = false;
+	let afterRegistration = $state(false);
 
 	onMount(() => {
 		const urlParams = new URLSearchParams(window.location.search);
@@ -97,7 +99,7 @@
 		</div>
 	{/if}
 
-	<form id="form" on:submit|preventDefault={updateProfile} class="grid gap-4 px-4 md:grid-cols-2">
+	<form id="form" onsubmit={preventDefault(updateProfile)} class="grid gap-4 px-4 md:grid-cols-2">
 		<div class="flex flex-col items-center">
 			<label for="avatar" class="w-32 rounded-full hover:cursor-pointer">
 				<div class="relative">
@@ -117,14 +119,14 @@
 					id="avatar"
 					accept="image/*"
 					hidden
-					on:change={showPreview}
+					onchange={showPreview}
 					disabled={loading}
 				/>
 			</label>
 			{#if src !== defaultAvatar}
 				<button
 					type="button"
-					on:click={deleteProfilePicture}
+					onclick={deleteProfilePicture}
 					class="mt-4 flex items-center gap-2 text-secondary-text"
 				>
 					Profilbild löschen

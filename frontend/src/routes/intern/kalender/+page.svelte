@@ -8,8 +8,8 @@
 	import type { CalendarEvent } from '$lib/models';
 	import Breadcrumbs from '$lib/components/navigation/Breadcrumbs.svelte';
 
-	let loading = false;
-	let updated = false;
+	let loading = $state(false);
+	let updated = $state(false);
 
 	const getDateString = (startDateString: string, endDateString: string) => {
 		if (!endDateString) {
@@ -35,7 +35,7 @@
 	]}
 >
 	<button
-		on:click={() => {
+		onclick={() => {
 			_shownEvent.set(undefined);
 			_duplicateEvent.set(undefined);
 			return;
@@ -64,7 +64,7 @@
 					{#each $_eventStore as event}
 						<div class="rounded-md bg-white p-4 shadow-md">
 							<button
-								on:click={() => onChangeEventSelection(event)}
+								onclick={() => onChangeEventSelection(event)}
 								disabled={loading}
 								class="overflow-hidden text-ellipsis py-2 text-left"
 							>

@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { run, preventDefault } from 'svelte/legacy';
+
 	import { dev } from '$app/environment';
 	import { pb } from '$lib/pocketbase';
 	import {
@@ -29,14 +31,14 @@
 	dayjs.extend(relativeTime);
 	dayjs.locale('de'); // TODO configure globally
 
-	export let data;
+	let { data } = $props();
 
-	let filteredList = data.list;
-	let filter: SaftRegistrationFilter = 'all';
+	let filteredList = $state(data.list);
+	let filter: SaftRegistrationFilter = $state('all');
 
-	let paidError: string[] = [];
+	let paidError: string[] = $state([]);
 	/** flip the key to retrigger the error block */
-	let paidErrorKey = false;
+	let paidErrorKey = $state(false);
 	function addPaidError(id: string) {
 		paidError = [...paidError, id];
 		paidErrorKey = !paidErrorKey; // flip retriggers key block
@@ -46,7 +48,9 @@
 		filteredList = _filterSaftRegistrations(filter, data.list);
 	}
 
-	$: filteredList = _filterSaftRegistrations(filter, data.list);
+	run(() => {
+		filteredList = _filterSaftRegistrations(filter, data.list);
+	});
 
 	console.log(data);
 
@@ -59,7 +63,7 @@
 		/** simulate a failing update */
 		ERROR = 'error'
 	}
-	let toggleMode = ToggleMode.REAL;
+	let toggleMode = $state(ToggleMode.REAL);
 
 	async function togglePaid(id: string, paid: boolean) {
 		// "if (dev)" can be optimized away by the compiler in production builds
@@ -79,18 +83,18 @@
 		await pb.collection('saft').update(id, { paid });
 	}
 
-	$: recipientEmails = filteredList
+	let recipientEmails = $derived(filteredList
 		.map((x) => (typeof x.email === 'string' ? x.email.trim() : ''))
-		.filter((x) => x !== '');
-	$: mailAddressesString = recipientEmails.join(';');
-	$: mailingList = (() => {
+		.filter((x) => x !== ''));
+	let mailAddressesString = $derived(recipientEmails.join(';'));
+	let mailingList = $derived((() => {
 		// follow RFC 6068 strictly (commas and percent-encoding)
 		const params = new URLSearchParams();
 		// without "To", preferring "Bcc" only, to avoid exposing email addresses to each other
 		params.set('bcc', recipientEmails.join(','));
 		params.set('subject', 'SAFT');
 		return `mailto:?${params.toString()}`;
-	})();
+	})());
 
 	const columns = [
 		'Angemeldet um',
@@ -225,7 +229,7 @@
 			>
 			<button
 				class="flex items-center gap-2 rounded-md bg-light-blue px-4 py-2"
-				on:click={() => navigator.clipboard.writeText(mailAddressesString)}
+				onclick={() => navigator.clipboard.writeText(mailAddressesString)}
 			>
 				<Fa icon={faCopy} />
 				Email Verteiler Kopieren
@@ -233,7 +237,7 @@
 
 			<button
 				class="flex items-center gap-2 rounded-md bg-lime px-4 py-2"
-				on:click|preventDefault={() => _exportToCsv(filteredList, filter)}
+				onclick={preventDefault(() => _exportToCsv(filteredList, filter))}
 			>
 				<Fa icon={faArrowUpFromBracket} />
 				Als CSV exportieren

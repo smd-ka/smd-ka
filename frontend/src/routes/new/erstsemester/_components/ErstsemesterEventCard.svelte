@@ -5,7 +5,11 @@
 	import Fa from 'svelte-fa';
 	import type { CalendarEvent } from '$lib/models';
 
-	export let event: CalendarEvent;
+	interface Props {
+		event: CalendarEvent;
+	}
+
+	let { event }: Props = $props();
 </script>
 
 <div class="event-card flex flex-col gap-4">

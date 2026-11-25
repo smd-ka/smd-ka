@@ -18,7 +18,7 @@
 	import Fa from 'svelte-fa';
 	import { telHref, signalHref } from '$lib/profile';
 
-	let record: any;
+	let record: any = $state();
 
 	onMount(async () => {
 		page.subscribe((value) => {

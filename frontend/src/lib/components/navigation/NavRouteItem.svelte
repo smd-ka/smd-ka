@@ -3,32 +3,42 @@
 	import { faArrowUpRightFromSquare } from '@fortawesome/free-solid-svg-icons';
 	import Fa from 'svelte-fa';
 
-	export let route: FullNavTabRoute;
-	let itemClass = '';
-	export { itemClass as class };
-	export let forMobile = false;
+	
+	interface Props {
+		route: FullNavTabRoute;
+		class?: string;
+		forMobile?: boolean;
+		children?: import('svelte').Snippet;
+	}
+
+	let {
+		route,
+		class: itemClass = '',
+		forMobile = false,
+		children
+	}: Props = $props();
 </script>
 
 {#if route.action}
 	<button
 		class="{forMobile ? 'mobile' : 'desktop'} {itemClass}"
-		on:click={route.action ? () => route.action?.() : undefined}
+		onclick={route.action ? () => route.action?.() : undefined}
 	>
-		<slot>
+		{#if children}{@render children()}{:else}
 			{route.name}
 			{#if route.extern}
 				<Fa class="text-lg" icon={faArrowUpRightFromSquare}></Fa>
 			{/if}
-		</slot>
+		{/if}
 	</button>
 {:else if route.url}
 	<a class="{forMobile ? 'mobile' : 'desktop'} {itemClass}" href={route.url}>
-		<slot>
+		{#if children}{@render children()}{:else}
 			{route.name}
 			{#if route.extern}
 				<Fa class="text-lg" icon={faArrowUpRightFromSquare}></Fa>
 			{/if}
-		</slot>
+		{/if}
 	</a>
 {/if}
 

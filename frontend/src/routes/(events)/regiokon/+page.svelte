@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { preventDefault } from 'svelte/legacy';
+
 	import InputField from '$lib/components/forms/TextInput.svelte';
 	import loadingSpinner from '$lib/assets/loading_spinner_white.gif';
 	import InputCheckbox from '$lib/components/forms/CheckboxInput.svelte';
@@ -11,7 +13,7 @@
 	import flyer from '$lib/assets/pages/events/regiokon/regiokon_flyer.jpg';
 	import { pb } from '$lib/pocketbase';
 
-	let loggedIn = false;
+	let loggedIn = $state(false);
 
 	onMount(() => {
 		if (pb.authStore.isValid) {
@@ -31,7 +33,7 @@
 			Schön, dass du dabei bist {pb.authStore.model?.name}!
 		</p>
 	{/if}
-	<form id="form" class="my-4 flex flex-col gap-4" on:submit|preventDefault={_post_regiokon_signup}>
+	<form id="form" class="my-4 flex flex-col gap-4" onsubmit={preventDefault(_post_regiokon_signup)}>
 		<!-- Section for users that are not logged in -->
 		<!-- Fields: name surname email phone gender  -->
 		{#if !loggedIn}

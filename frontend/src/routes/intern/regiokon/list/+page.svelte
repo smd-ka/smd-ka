@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { preventDefault } from 'svelte/legacy';
+
 	import { pb } from '$lib/pocketbase';
 	import { faArrowUpFromBracket, faCopy, faEnvelope } from '@fortawesome/free-solid-svg-icons';
 	import {
@@ -11,10 +13,10 @@
 	} from './+page';
 	import Fa from 'svelte-fa';
 
-	export let data;
+	let { data } = $props();
 
-	let filteredList = data.list;
-	let filter: SaftRegistrationFilter = 'all';
+	let filteredList = $state(data.list);
+	let filter: SaftRegistrationFilter = $state('all');
 
 	const mailingList = (list) => {
 		return `mailto:webmaster@smd-karlsruhe?bcc=:${list
@@ -71,7 +73,7 @@
 			>
 			<button
 				class="flex items-center gap-2 rounded-md bg-light-blue px-4 py-2"
-				on:click={() =>
+				onclick={() =>
 					navigator.clipboard.writeText(
 						filteredList
 							.filter((x) => x.email)
@@ -85,7 +87,7 @@
 
 			<button
 				class="flex items-center gap-2 rounded-md bg-lime px-4 py-2"
-				on:click|preventDefault={() => _exportToCsv(filteredList, filter)}
+				onclick={preventDefault(() => _exportToCsv(filteredList, filter))}
 			>
 				<Fa icon={faArrowUpFromBracket} />
 				Als CSV exportieren
@@ -93,7 +95,7 @@
 
 			<select
 				bind:value={filter}
-				on:change={() => (filteredList = _filterSaftRegistrations(filter, data.list))}
+				onchange={() => (filteredList = _filterSaftRegistrations(filter, data.list))}
 				class="rounded-md px-4 py-2"
 			>
 				<option value="all">Alle</option>

@@ -4,20 +4,25 @@
 	import { faExclamationTriangle } from '@fortawesome/free-solid-svg-icons';
 	import Fa from 'svelte-fa';
 
-	export let id: string;
-	export let checked: boolean;
 
 	// lambda s.t. exception is thrown through
-	/** performs the actual save; must reject on failure */
-	export let update: (id: string, paid: boolean) => Promise<unknown>;
+	
+	interface Props {
+		id: string;
+		checked: boolean;
+		/** performs the actual save; must reject on failure */
+		update: (id: string, paid: boolean) => Promise<unknown>;
+	}
+
+	let { id, checked = $bindable(), update }: Props = $props();
 
 	const dispatch = createEventDispatcher<{
 		error: { id: string };
 		resolved: { id: string };
 	}>();
 
-	let loading = false;
-	let hasError = false;
+	let loading = $state(false);
+	let hasError = $state(false);
 
 	async function onChange() {
 		if (loading) return;
@@ -38,7 +43,7 @@
 </script>
 
 <div class="flex items-start gap-4 py-1">
-	<input disabled={loading} bind:checked={checked} on:change={onChange} type="checkbox" />
+	<input disabled={loading} bind:checked={checked} onchange={onChange} type="checkbox" />
 	{#if loading}
 		<img class="h-4 w-4" src={loadingSpinner} alt="loading" />
 	{:else if hasError}

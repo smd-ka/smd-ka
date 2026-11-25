@@ -9,11 +9,11 @@
 
 	const PREFIX = '/events/semesterprogramm/';
 
-	let carousel: any;
+	let carousel: any = $state();
 
-	$: mobileScreen = browser ? window.innerWidth < 768 : true;
-	$: currentPath = $page.url.pathname;
-	$: programs = allPrograms.filter((p) => `${PREFIX}${p.slug}` !== currentPath);
+	let mobileScreen = $derived(browser ? window.innerWidth < 768 : true);
+	let currentPath = $derived($page.url.pathname);
+	let programs = $derived(allPrograms.filter((p) => `${PREFIX}${p.slug}` !== currentPath));
 </script>
 
 <div style="background-image: url({background});">
@@ -28,9 +28,11 @@
 				arrows={true}
 				bind:this={carousel}
 			>
-				<div slot="prev" class="grid items-center p-4 text-3xl text-grey lg:text-5xl">
-					<button on:click={carousel.goToPrev}> <Fa icon={faChevronLeft} /></button>
-				</div>
+				{#snippet prev()}
+								<div  class="grid items-center p-4 text-3xl text-grey lg:text-5xl">
+						<button onclick={carousel.goToPrev}> <Fa icon={faChevronLeft} /></button>
+					</div>
+							{/snippet}
 				{#each programs as { title, subtitle, image, slug }}
 					<a class="flex justify-center px-2" href={`${PREFIX}${slug}`}>
 						<div class="max-w-96 rounded-md bg-white text-center shadow-md">
@@ -40,9 +42,11 @@
 						</div>
 					</a>
 				{/each}
-				<div slot="next" class="grid items-center p-4 text-3xl text-grey lg:text-5xl">
-					<button on:click={carousel.goToNext}> <Fa icon={faChevronRight} /></button>
-				</div>
+				{#snippet next()}
+								<div  class="grid items-center p-4 text-3xl text-grey lg:text-5xl">
+						<button onclick={carousel.goToNext}> <Fa icon={faChevronRight} /></button>
+					</div>
+							{/snippet}
 			</Carousel>
 		{/if}
 	</section>

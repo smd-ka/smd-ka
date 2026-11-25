@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { preventDefault } from 'svelte/legacy';
+
 	import InputField from '$lib/components/forms/TextInput.svelte';
 	import loadingSpinner from '$lib/assets/loading_spinner.gif';
 	import loadingSpinnerWhite from '$lib/assets/loading_spinner_white.gif';
@@ -38,14 +40,14 @@
 	}
 
 	// form status (affecting rendering)
-	let status: FormStatus = FormStatus.Preparing;
-	let regStatus: RegistrationStatus = RegistrationStatus.Unknown;
-	$: loading = status == FormStatus.Submitting;
-	$: success = status == FormStatus.SuccessfullySubmit;
+	let status: FormStatus = $state(FormStatus.Preparing);
+	let regStatus: RegistrationStatus = $state(RegistrationStatus.Unknown);
+	let loading = $derived(status == FormStatus.Submitting);
+	let success = $derived(status == FormStatus.SuccessfullySubmit);
 
 	let record: saftRegistration;
-	let loggedIn = false;
-	let travelOption = '';
+	let loggedIn = $state(false);
+	let travelOption = $state('');
 	let group = '';
 
 	onMount(async () => {
@@ -127,7 +129,7 @@
 						Schön, dass du dabei bist {pb.authStore.model?.name}!
 					</p>
 				{/if}
-				<form id="form" class="my-4 flex flex-col gap-4" on:submit|preventDefault={signup}>
+				<form id="form" class="my-4 flex flex-col gap-4" onsubmit={preventDefault(signup)}>
 					<!-- Section for users that are not logged in -->
 					{#if !loggedIn}
 						<h3>Und du bist?</h3>
