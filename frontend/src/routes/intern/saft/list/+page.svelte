@@ -289,8 +289,8 @@
 							id={registration.id}
 							bind:checked={registration.paid}
 							update={togglePaid}
-							on:error={(e) => addPaidError(e.detail.id)}
-							on:resolved={(e) => resetPaidError(e.detail.id)}
+							onerror={(e) => addPaidError(e.id)}
+							onresolved={(e) => resetPaidError(e.id)}
 						/>
 					</div>
 					<div>{registration.name}</div>

@@ -1,5 +1,4 @@
 <script lang="ts">
-	import { createEventDispatcher } from 'svelte';
 	import loadingSpinner from '$lib/assets/loading_spinner.gif';
 	import { faExclamationTriangle } from '@fortawesome/free-solid-svg-icons';
 	import Fa from 'svelte-fa';
@@ -12,14 +11,11 @@
 		checked: boolean;
 		/** performs the actual save; must reject on failure */
 		update: (id: string, paid: boolean) => Promise<unknown>;
+		onerror?: (detail: { id: string }) => void;
+		onresolved?: (detail: { id: string }) => void;
 	}
 
-	let { id, checked = $bindable(), update }: Props = $props();
-
-	const dispatch = createEventDispatcher<{
-		error: { id: string };
-		resolved: { id: string };
-	}>();
+	let { id, checked = $bindable(), update, onerror, onresolved }: Props = $props();
 
 	let loading = $state(false);
 	let hasError = $state(false);
@@ -30,11 +26,11 @@
 		hasError = false;
 		try {
 			await update(id, checked);
-			dispatch('resolved', { id });
+			onresolved?.({ id });
 		} catch (e) {
 			console.error(e);
 			hasError = true;
-			dispatch('error', { id });
+			onerror?.({ id });
 			checked = !checked; // revert
 		} finally {
 			loading = false;
