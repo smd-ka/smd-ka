@@ -32,7 +32,12 @@
 	let { data } = $props();
 
 	let filter: SaftRegistrationFilter = $state('all');
-	let filteredList = $derived(_filterSaftRegistrations(filter, data.list));
+	// Records aren't deeply reactive -> explicit modification notifier
+	let filterReactivity = $state(false);
+	let filteredList = $derived.by(() => {
+		filterReactivity; // re-filter on modification
+		return _filterSaftRegistrations(filter, data.list);
+	});
 
 	let paidError: string[] = $state([]);
 	/** flip the key to retrigger the error block */
@@ -43,6 +48,7 @@
 	}
 	function resetPaidError(id: string) {
 		paidError = paidError.filter((x) => x !== id);
+		filterReactivity = !filterReactivity; // notify about modification
 	}
 
 	console.log(data);
