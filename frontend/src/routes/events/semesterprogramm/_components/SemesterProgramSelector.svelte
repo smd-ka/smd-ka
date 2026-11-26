@@ -2,7 +2,7 @@
 	import background from '$lib/assets/pages/events/semesterprogramm/bg.png';
 	import Carousel from 'svelte-carousel';
 	import { browser } from '$app/environment';
-	import { page } from '$app/stores';
+	import { page } from '$app/state';
 	import Fa from 'svelte-fa';
 	import { faChevronLeft, faChevronRight } from '@fortawesome/free-solid-svg-icons';
 	import { allPrograms } from '../data';
@@ -12,7 +12,7 @@
 	let carousel: any = $state();
 
 	let mobileScreen = $derived(browser ? window.innerWidth < 768 : true);
-	let currentPath = $derived($page.url.pathname);
+	let currentPath = $derived(page.url.pathname);
 	let programs = $derived(allPrograms.filter((p) => `${PREFIX}${p.slug}` !== currentPath));
 </script>
 
@@ -29,10 +29,10 @@
 				bind:this={carousel}
 			>
 				{#snippet prev()}
-								<div  class="grid items-center p-4 text-3xl text-grey lg:text-5xl">
+					<div class="grid items-center p-4 text-3xl text-grey lg:text-5xl">
 						<button onclick={carousel.goToPrev}> <Fa icon={faChevronLeft} /></button>
 					</div>
-							{/snippet}
+				{/snippet}
 				{#each programs as { title, subtitle, image, slug }}
 					<a class="flex justify-center px-2" href={`${PREFIX}${slug}`}>
 						<div class="max-w-96 rounded-md bg-white text-center shadow-md">
@@ -43,10 +43,10 @@
 					</a>
 				{/each}
 				{#snippet next()}
-								<div  class="grid items-center p-4 text-3xl text-grey lg:text-5xl">
+					<div class="grid items-center p-4 text-3xl text-grey lg:text-5xl">
 						<button onclick={carousel.goToNext}> <Fa icon={faChevronRight} /></button>
 					</div>
-							{/snippet}
+				{/snippet}
 			</Carousel>
 		{/if}
 	</section>
