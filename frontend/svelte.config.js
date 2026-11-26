@@ -2,7 +2,11 @@ import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
 import adapter from '@sveltejs/adapter-node';
 
 export default {
-	preprocess: vitePreprocess(),
+	// https://github.com/sveltejs/vite-plugin-svelte/blob/main/docs/preprocess.md
+	preprocess: vitePreprocess({
+		// required for TS enums (not natively supported by Svelte 5)
+		script: true
+	}),
 	kit: {
 		// default options are shown
 		adapter: adapter({
