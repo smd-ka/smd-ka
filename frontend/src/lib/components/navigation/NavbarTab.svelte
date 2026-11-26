@@ -1,8 +1,6 @@
 <script lang="ts">
-	
-
 	import { faChevronDown } from '@fortawesome/free-solid-svg-icons';
-	import { page } from '$app/stores';
+	import { page } from '$app/state';
 
 	import { inferNavTab, type NavTab } from './types';
 	import NavRouteItem from './NavRouteItem.svelte';
@@ -18,18 +16,17 @@
 	let { tab }: Props = $props();
 
 	let fTab = $derived(inferNavTab($currentUser, tab));
-	
 </script>
 
 {#if fTab !== null}
 	<a href={fTab.defaultUrl ?? null}>
 		<span
-			class="CategoryTitle peer py-5 {$page.url.pathname.includes(fTab.baseUrl)
+			class="CategoryTitle peer py-5 {page.url.pathname.includes(fTab.baseUrl)
 				? 'text-primary'
 				: ''}"
 		>
 			{fTab.name}
-			<Fa class="text-lg" icon={faChevronDown}></Fa>
+			<Fa class="text-lg" icon={faChevronDown} />
 		</span>
 		<div class="CategoryLinkList">
 			{#each fTab.routes.filter((r) => r.showDesktop) as route}
