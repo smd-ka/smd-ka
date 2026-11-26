@@ -99,10 +99,10 @@
 						kommt. - Euer Leitungsteam
 					</p>
 					<p class="xl:pt-12">
-						<b>Mattis</b>, 24, puzzelt gerne und studiert im
-						Master Informatik am KIT.
+						<b>Mattis</b>, 24, puzzelt gerne und studiert im Master Informatik am KIT.
 						<br />
-						<b>Daniel</b>, 27, geht gerne Radfahren und studiert im Master Sportwissenschaften am KIT.
+						<b>Daniel</b>, 27, geht gerne Radfahren und studiert im Master Sportwissenschaften am
+						KIT.
 						<br />
 					</p>
 				</div>

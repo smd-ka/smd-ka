@@ -1,7 +1,4 @@
 <script lang="ts">
-	
-
-	
 	interface Props {
 		/** target of the link; acts like the anchor's `href` */
 		href: string;

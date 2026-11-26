@@ -2,94 +2,89 @@
 @tailwind components;
 @tailwind utilities;
 
-
-
 @layer base {
-  @font-face {
-    font-family: 'Mokoto';
-    src: url('./fonts/mokoto.ttf');
-  }
+	@font-face {
+		font-family: 'Mokoto';
+		src: url('./fonts/mokoto.ttf');
+	}
 
-  @font-face {
-    font-family: 'Gagalin';
-    src:
-      url('./fonts/gagalin.otf') format('opentype');
-  }
+	@font-face {
+		font-family: 'Gagalin';
+		src: url('./fonts/gagalin.otf') format('opentype');
+	}
 
-  html {
-    /* make overflow scrolling look better */
-    /* i.e. use same color as navbar & footer */
-    @apply bg-grey;
-  }
+	html {
+		/* make overflow scrolling look better */
+		/* i.e. use same color as navbar & footer */
+		@apply bg-grey;
+	}
 
-  body {
-    @apply text-primary-text;
-    @apply xl:text-lg;
-    /* revert overwritten background color */
-    background-color: white;
-  }
+	body {
+		@apply text-primary-text;
+		@apply xl:text-lg;
+		/* revert overwritten background color */
+		background-color: white;
+	}
 
-  p>a {
-    @apply underline hover:no-underline;
-  }
+	p > a {
+		@apply underline hover:no-underline;
+	}
 
-  h1 {
-    @apply md:text-5xl text-4xl font-bold uppercase pb-8;
-  }
+	h1 {
+		@apply pb-8 text-4xl font-bold uppercase md:text-5xl;
+	}
 
-  h2 {
-    @apply md:text-4xl text-3xl font-bold pb-4;
-  }
+	h2 {
+		@apply pb-4 text-3xl font-bold md:text-4xl;
+	}
 
-  h3 {
-    @apply text-2xl md:text-3xl font-bold;
-  }
+	h3 {
+		@apply text-2xl font-bold md:text-3xl;
+	}
 
-  b {
-    @apply font-bold;
-  }
+	b {
+		@apply font-bold;
+	}
 
-  i {
-    @apply italic
-  }
-
+	i {
+		@apply italic;
+	}
 }
 
 @layer components {
-  .card {
-    @apply bg-white rounded-md p-4 shadow-md;
-  }
+	.card {
+		@apply rounded-md bg-white p-4 shadow-md;
+	}
 
-  .main {
-    @apply flex flex-col gap-24 justify-center container mx-auto py-24;
-  }
+	.main {
+		@apply container mx-auto flex flex-col justify-center gap-24 py-24;
+	}
 
-  .pad {
-    @apply xl:px-40 px-4;
-  }
+	.pad {
+		@apply px-4 xl:px-40;
+	}
 
-  .fa {
-    @apply flex items-center gap-2;
-  }
+	.fa {
+		@apply flex items-center gap-2;
+	}
 
-  .event-card img {
-    @apply transition-all duration-200;
-  }
+	.event-card img {
+		@apply transition-all duration-200;
+	}
 
-  .event-card:hover img {
-    @apply brightness-110;
-  }
+	.event-card:hover img {
+		@apply brightness-110;
+	}
 
-  .icon-link {
-    @apply inline-flex items-center;
-  }
+	.icon-link {
+		@apply inline-flex items-center;
+	}
 
-  /*
+	/*
    * Icon links whose href is resolved at runtime.
    * Svelte drops `href` entirely when null -> so hide without link.
    */
-  .icon-link:not([href]) {
-    display: none;
-  }
-
+	.icon-link:not([href]) {
+		display: none;
+	}
 }

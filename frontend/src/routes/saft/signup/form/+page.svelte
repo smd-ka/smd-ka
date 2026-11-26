@@ -24,10 +24,7 @@
 
 	import { RegistrationStatus, requestRegStatus } from '$lib/saftRegistrationApi';
 
-	const ticketValues = [
-		'Deutschlandticket/Jugendticket BW',
-		'Kein Ticket'
-	];
+	const ticketValues = ['Deutschlandticket/Jugendticket BW', 'Kein Ticket'];
 
 	enum FormStatus {
 		Preparing, // loading regStatus & preparing other values
@@ -127,10 +124,14 @@
 						Schön, dass du dabei bist {pb.authStore.model?.name}!
 					</p>
 				{/if}
-				<form id="form" class="my-4 flex flex-col gap-4" onsubmit={async (e) => {
-									e.preventDefault();
-									await signup();
-								}}>
+				<form
+					id="form"
+					class="my-4 flex flex-col gap-4"
+					onsubmit={async (e) => {
+						e.preventDefault();
+						await signup();
+					}}
+				>
 					<!-- Section for users that are not logged in -->
 					{#if !loggedIn}
 						<h3>Und du bist?</h3>
@@ -228,14 +229,10 @@
 
 					<p class="font-bold">Weitere Infos zur Anreise folgen per Mail.</p>
 
-					
-
 					<InputCheckbox
-					name="would_sleep_on_floor"
-					label="Ich könnte mir vorstellen ggf. auf den Boden zu schlafen und Schlafsack / Isomatte dazu mitzubringen"
+						name="would_sleep_on_floor"
+						label="Ich könnte mir vorstellen ggf. auf den Boden zu schlafen und Schlafsack / Isomatte dazu mitzubringen"
 					/>
-					
-					
 
 					<InputCheckbox
 						name="brings_cake"

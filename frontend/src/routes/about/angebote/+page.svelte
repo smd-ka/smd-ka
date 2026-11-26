@@ -53,13 +53,12 @@
 {#if browser}
 	<Carousel bind:this={carouselKA}>
 		{#snippet prev()}
-				<div
-				
+			<div
 				class="absolute z-10 ml-4 flex h-[50svh] items-center text-3xl text-white lg:text-5xl xl:h-[76svh]"
 			>
 				<button onclick={carouselKA.goToPrev}> <Fa icon={faChevronLeft} /></button>
 			</div>
-			{/snippet}
+		{/snippet}
 
 		<CarouselSlide
 			title="SMD-Abend"
@@ -151,13 +150,12 @@
 		</CarouselSlide>
 
 		{#snippet next()}
-				<div
-				
+			<div
 				class="absolute right-0 z-10 mr-4 flex h-[50svh] items-center text-3xl text-white lg:text-5xl xl:h-[76svh]"
 			>
 				<button onclick={carouselKA.goToNext}> <Fa icon={faChevronRight} /></button>
 			</div>
-			{/snippet}
+		{/snippet}
 	</Carousel>
 {/if}
 
@@ -172,7 +170,7 @@
 	</section>
 
 	<section>
-		<h3 class="text-primary pb-2">Es gibt vieles zu entdecken ...</h3>
+		<h3 class="pb-2 text-primary">Es gibt vieles zu entdecken ...</h3>
 		<p>
 			... und wie findet man da jetzt <b>Anschluss?</b> Am besten einfach beim nächsten Treffen in Person
 			vorbeischauen. Besonders empfehlen wir dir unsere SMD-Abende, die (unterm Semester) alle zwei Wochen
@@ -182,14 +180,14 @@
 		</p>
 		<div class="mx-auto grid max-w-fit gap-4 py-4 text-2xl md:grid-cols-2 md:gap-16">
 			<a
-				class="bg-primary flex items-center gap-2 px-4 py-2 text-white no-underline hover:underline"
+				class="flex items-center gap-2 bg-primary px-4 py-2 text-white no-underline hover:underline"
 				href="/about/kontakt"
 			>
 				<Fa icon={faChevronRight} />
 				Bleib in Kontakt</a
 			>
 			<a
-				class="border-grey text-grey flex items-center gap-2 border-2 px-4 py-2 no-underline hover:underline"
+				class="flex items-center gap-2 border-2 border-grey px-4 py-2 text-grey no-underline hover:underline"
 				href="/about/us"
 			>
 				<Fa icon={faChevronRight} />
@@ -213,10 +211,10 @@
 				bind:this={carouselGermany}
 			>
 				{#snippet prev()}
-								<div  class="text-grey grid items-center p-4 text-3xl lg:text-5xl">
+					<div class="grid items-center p-4 text-3xl text-grey lg:text-5xl">
 						<button onclick={carouselGermany.goToPrev}> <Fa icon={faChevronLeft} /></button>
 					</div>
-							{/snippet}
+				{/snippet}
 				<CarouselSlideGermany image={mentoring} title="Mentoring" link="https://mentoring.smd.org/">
 					Das Studium ist kein Spaziergang. Besser passt wohl das Bild einer Bergtour mit
 					Engstellen, Geröllfeldern und so manchem Auf und Ab. Da ist es gut, mit erfahrenen
@@ -238,10 +236,10 @@
 					Unterstützung und Ermutigung für Lehramtsstudierende, Referendare und junge Lehrkräfte.
 				</CarouselSlideGermany>
 				{#snippet next()}
-								<div  class="text-grey grid items-center p-4 text-3xl lg:text-5xl">
+					<div class="grid items-center p-4 text-3xl text-grey lg:text-5xl">
 						<button onclick={carouselGermany.goToNext}> <Fa icon={faChevronRight} /></button>
 					</div>
-							{/snippet}
+				{/snippet}
 			</Carousel>
 		{/if}
 	</div>

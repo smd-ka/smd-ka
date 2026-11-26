@@ -39,10 +39,7 @@
 			{formatEventDateRange(data.event, 'DD. MMMM YYYY // HH:mm', 'DD. MMMM YYYY')}
 		</div>
 
-		<img
-			alt="Foto für {data.event.title}"
-			src={getEventImageSrc(data.event)}
-		/>
+		<img alt="Foto für {data.event.title}" src={getEventImageSrc(data.event)} />
 
 		<section class="grid gap-8 py-12 md:grid-cols-[3fr_fit-content(18rem)]">
 			<div class="whitespace-pre-line">{@html data.event.description}</div>

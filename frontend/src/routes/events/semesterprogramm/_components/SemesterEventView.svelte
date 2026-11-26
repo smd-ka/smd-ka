@@ -1,5 +1,4 @@
 <script lang="ts">
-
 	import dayjs from 'dayjs';
 	interface Props {
 		events?: SemesterEvent[];

@@ -1,8 +1,8 @@
 type LocationInfo = {
-	name: string,
-	url: string,
-	isCafe: boolean,
-	pros: string[],
+	name: string;
+	url: string;
+	isCafe: boolean;
+	pros: string[];
 };
 
 export const Locations: LocationInfo[] = [
@@ -67,21 +67,13 @@ export const Locations: LocationInfo[] = [
 		name: 'Berry Su',
 		url: 'https://maps.app.goo.gl/MzZo7Xs8q3iipk2x5',
 		isCafe: true,
-		pros: [
-			'Coole Specials je nach Jahreszeit',
-			'Super leckerer Kuchen',
-			'Zentral, Kaiserstraße'
-		]
+		pros: ['Coole Specials je nach Jahreszeit', 'Super leckerer Kuchen', 'Zentral, Kaiserstraße']
 	},
 	{
 		name: "L'Osteria",
 		url: 'https://maps.app.goo.gl/9F7jtu93P8AcL5yeA',
 		isCafe: false,
-		pros: [
-			'Günstig, Italienisch',
-			'Sehr große Pizzen',
-			'Zentral, direkt beim Marktplatz'
-		]
+		pros: ['Günstig, Italienisch', 'Sehr große Pizzen', 'Zentral, direkt beim Marktplatz']
 	},
 	{
 		name: 'Yollie - The Popice Café',
@@ -98,20 +90,12 @@ export const Locations: LocationInfo[] = [
 		name: 'El Taquito',
 		url: 'https://maps.app.goo.gl/oVWvYWyqUF8c3Nod9',
 		isCafe: false,
-		pros: [
-			'Innenstadt; Passagenhof',
-			'Verschiedene mexikanische Gerichte',
-			'Super lecker'
-		]
+		pros: ['Innenstadt; Passagenhof', 'Verschiedene mexikanische Gerichte', 'Super lecker']
 	},
 	{
 		name: 'Café Mats',
 		url: 'https://maps.app.goo.gl/SpVfubUshfwnQ7fn6',
 		isCafe: true,
-		pros: [
-			'Liebevoll gestaltete Produkte',
-			'(Fast) alles hausgemacht',
-			'Sehr gut für Teeliebhaber'
-		]
+		pros: ['Liebevoll gestaltete Produkte', '(Fast) alles hausgemacht', 'Sehr gut für Teeliebhaber']
 	}
 ];

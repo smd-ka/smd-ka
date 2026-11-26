@@ -51,7 +51,7 @@
 					</label>
 				</div>
 
-				<button class="bg-primary rounded-md py-2 text-white">Passwort zurücksetzen</button>
+				<button class="rounded-md bg-primary py-2 text-white">Passwort zurücksetzen</button>
 			</form>
 		{/if}
 	</div>

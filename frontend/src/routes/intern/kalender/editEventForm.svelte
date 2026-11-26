@@ -25,7 +25,11 @@
 		updated?: boolean;
 	}
 
-	let { shownEvent = $bindable(), loading = $bindable(false), updated = $bindable(false) }: Props = $props();
+	let {
+		shownEvent = $bindable(),
+		loading = $bindable(false),
+		updated = $bindable(false)
+	}: Props = $props();
 
 	let src = $state('');
 	let image: undefined | File = undefined;
@@ -203,9 +207,9 @@
 	id="form"
 	bind:this={formElement}
 	onsubmit={async (e) => {
-			e.preventDefault();
-			await updateEvent();
-		}}
+		e.preventDefault();
+		await updateEvent();
+	}}
 	oninput={handleInputChange}
 	onchange={handleInputChange}
 	use:initializeFormTracking
@@ -243,7 +247,12 @@
 		</b>
 	</div>
 
-	<DateTimeInput initialValue={shownEvent.end_date_time} required name="end_date_time" disabled={loading}>
+	<DateTimeInput
+		initialValue={shownEvent.end_date_time}
+		required
+		name="end_date_time"
+		disabled={loading}
+	>
 		Datum und Uhrzeit (Ende)*
 	</DateTimeInput>
 	<TextInput value={shownEvent.location} name="location" label="Ort" disabled={loading} />
@@ -279,7 +288,7 @@
 				{#if src}
 					<div class="relative">
 						<div
-							class="bg-primary absolute bottom-0 right-0 rounded-full p-2 text-xl text-white shadow-lg"
+							class="absolute bottom-0 right-0 rounded-full bg-primary p-2 text-xl text-white shadow-lg"
 						>
 							<Fa icon={faPencil} />
 						</div>

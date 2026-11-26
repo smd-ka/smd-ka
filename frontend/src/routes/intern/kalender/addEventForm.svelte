@@ -8,12 +8,7 @@
 	import Fa from 'svelte-fa';
 	import UrlInput from '$lib/components/forms/UrlInput.svelte';
 	import { goto } from '$app/navigation';
-	import {
-		_duplicateEvent,
-		_eventStore,
-		_handleDates,
-		_shownEvent
-	} from './+page';
+	import { _duplicateEvent, _eventStore, _handleDates, _shownEvent } from './+page';
 	import type { CalendarEvent } from '$lib/models';
 	import CalendarCategorySelect from './calendarCategorySelect.svelte';
 	import { onMount } from 'svelte';
@@ -97,10 +92,14 @@
 	{/if}
 	<div class="pb-2">Mit * markierte Felder sind Pflichtfelder.</div>
 
-	<form class="grid gap-4 md:grid-cols-2" id="form" onsubmit={async (e) => {
+	<form
+		class="grid gap-4 md:grid-cols-2"
+		id="form"
+		onsubmit={async (e) => {
 			e.preventDefault();
 			await createEvent();
-		}}>
+		}}
+	>
 		{#if error}
 			<div class="col-span-full">
 				<h3>Es ist ein Fehler aufgetreten:</h3>
@@ -171,7 +170,7 @@
 					{#if src}
 						<div class="relative">
 							<div
-								class="bg-primary absolute bottom-0 right-0 rounded-full p-2 text-xl text-white shadow-lg"
+								class="absolute bottom-0 right-0 rounded-full bg-primary p-2 text-xl text-white shadow-lg"
 							>
 								<Fa icon={faPencil} />
 							</div>
@@ -184,14 +183,7 @@
 						</div>
 					{/if}
 				</div>
-				<input
-					type="file"
-					name="image"
-					id="image"
-					accept="image/*"
-					hidden
-					onchange={showPreview}
-				/>
+				<input type="file" name="image" id="image" accept="image/*" hidden onchange={showPreview} />
 			</label>
 			<b>Bitte achtet darauf, dass die Bilder nicht größer als 500 KB sind.</b><br />
 			<a

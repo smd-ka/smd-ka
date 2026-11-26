@@ -39,7 +39,7 @@
 	/>
 	<label
 		for={id}
-		class="text-secondary-text absolute -top-2.5 left-3 bg-white px-1 opacity-100 transition-all duration-100 peer-placeholder-shown:opacity-0"
+		class="absolute -top-2.5 left-3 bg-white px-1 text-secondary-text opacity-100 transition-all duration-100 peer-placeholder-shown:opacity-0"
 	>
 		{@render children?.()}
 	</label>

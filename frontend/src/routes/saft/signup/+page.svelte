@@ -27,7 +27,7 @@
 
 			<div class="relative bg-gray-300 max-md:h-0.5 md:w-0.5">
 				<span
-					class="text-secondary-text absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 bg-white pl-4 tracking-[1rem] md:rotate-90"
+					class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 bg-white pl-4 tracking-[1rem] text-secondary-text md:rotate-90"
 				>
 					ODER
 				</span>

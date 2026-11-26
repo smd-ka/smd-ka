@@ -70,14 +70,15 @@
 		BREAKS = 'breaks'
 	}
 	// Svelte-reactive for debugging
-	let programMode: Mode =
-		$state(erstsemester_events.length > 0
+	let programMode: Mode = $state(
+		erstsemester_events.length > 0
 			? Mode.ERSTI
 			: semester.lectureStart <= now
 				? Mode.MAIN
 				: isCurrent
 					? Mode.PROMISED
-					: Mode.BREAKS);
+					: Mode.BREAKS
+	);
 
 	// Svelte-reactive for debugging
 	let eventsShown = $derived(programMode === Mode.ERSTI && erstsemester_events.length > 0);

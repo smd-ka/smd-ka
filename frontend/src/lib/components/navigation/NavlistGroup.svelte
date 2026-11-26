@@ -1,7 +1,4 @@
 <script lang="ts">
-	
-	
-
 	import { inferNavTab, type NavTab } from './types';
 	import NavRouteItem from './NavRouteItem.svelte';
 
@@ -17,7 +14,6 @@
 	let { tab, showMenu = $bindable() }: Props = $props();
 
 	let fTab = $derived(inferNavTab($currentUser, tab));
-	
 </script>
 
 {#if fTab !== null}

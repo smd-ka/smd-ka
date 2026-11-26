@@ -154,9 +154,9 @@
 	<div class="p-8">
 		<h1 class=" text-3xl md:text-4xl">SMD Adressliste</h1>
 		<p>
-			Hier findest du alle SMDler und SMDlerinnen, die sich in der Adressliste eingetragen haben (also hier im
-			internen Bereich registriert sind). Die Adressliste ist nur für den internen Gebrauch gedacht.
-			Bitte gehe verantwortungsvoll mit den Daten um.
+			Hier findest du alle SMDler und SMDlerinnen, die sich in der Adressliste eingetragen haben
+			(also hier im internen Bereich registriert sind). Die Adressliste ist nur für den internen
+			Gebrauch gedacht. Bitte gehe verantwortungsvoll mit den Daten um.
 		</p>
 		<button
 			class="mt-4 flex items-center gap-2 bg-black px-4 py-2 text-white"
@@ -236,7 +236,7 @@
 			{@const fullName = `${record.name.trim()} ${record.surname.trim()}`}
 			{@const phoneHref = telHref(record.phonenumber)}
 			{@const signalLink = signalHref(record.phonenumber)}
-			<BlockLink class="!no-underline cursor-pointer">
+			<BlockLink class="cursor-pointer !no-underline">
 				<div
 					class=" grid grid-cols-[3rem_1fr_1rem_1rem] items-center gap-4 rounded-md bg-slate-100 px-4 py-2 md:grid-cols-[3rem_3fr_2fr_1rem] md:text-lg xl:grid-cols-[3rem_3fr_2fr_2fr_1rem]"
 				>
@@ -247,10 +247,7 @@
 					/>
 					<div>
 						<span class="text-xl">
-							<a
-								data-main-link
-								href={`/intern/address-list/person/${record.id}`}
-							>
+							<a data-main-link href={`/intern/address-list/person/${record.id}`}>
 								{fullName}
 							</a>
 						</span>

@@ -228,9 +228,9 @@
 				<button
 					class="text-3xl md:text-4xl"
 					onclick={(e) => {
-									e.stopPropagation();
-									showMenu = !showMenu;
-								}}
+						e.stopPropagation();
+						showMenu = !showMenu;
+					}}
 				>
 					{#if showMenu}
 						<div in:blur>

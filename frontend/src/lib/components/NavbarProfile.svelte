@@ -27,7 +27,7 @@
 		<img class="h-10 w-10" src={loadingSpinner} alt="loading spinner" />
 	{/if}
 
-	<div class="bg-primary absolute right-0 hidden justify-center hover:grid peer-hover:grid">
+	<div class="absolute right-0 hidden justify-center bg-primary hover:grid peer-hover:grid">
 		<a class="menu-link" href="/intern">Dashboard</a>
 		<a class="menu-link" href="/intern/profile">Profil</a>
 

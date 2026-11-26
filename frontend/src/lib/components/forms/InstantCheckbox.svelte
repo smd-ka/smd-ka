@@ -3,7 +3,6 @@
 	import { faExclamationTriangle } from '@fortawesome/free-solid-svg-icons';
 	import Fa from 'svelte-fa';
 
-
 	// lambda s.t. exception is thrown through
 
 	interface Props {
@@ -47,12 +46,7 @@
 </script>
 
 <div class="flex items-start gap-4 py-1">
-	<input
-		disabled={loading}
-		bind:checked={displayChecked}
-		onchange={onChange}
-		type="checkbox"
-	/>
+	<input disabled={loading} bind:checked={displayChecked} onchange={onChange} type="checkbox" />
 	{#if loading}
 		<img class="h-4 w-4" src={loadingSpinner} alt="loading" />
 	{:else if hasError}

@@ -86,9 +86,9 @@
 			<button
 				class="flex items-center gap-2 rounded-md bg-lime px-4 py-2"
 				onclick={async (e) => {
-									e.preventDefault();
-									await _exportToCsv(filteredList, filter);
-								}}
+					e.preventDefault();
+					await _exportToCsv(filteredList, filter);
+				}}
 			>
 				<Fa icon={faArrowUpFromBracket} />
 				Als CSV exportieren

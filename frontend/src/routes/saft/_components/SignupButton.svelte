@@ -1,8 +1,5 @@
 <!-- hint: this button might also be included from pages outside this path -->
 <script lang="ts">
-	
-	
-
 	// API lib
 	import { onMount } from 'svelte';
 	import { RegistrationStatus, requestRegStatus } from '$lib/saftRegistrationApi';

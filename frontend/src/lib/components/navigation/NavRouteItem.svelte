@@ -3,7 +3,6 @@
 	import { faArrowUpRightFromSquare } from '@fortawesome/free-solid-svg-icons';
 	import Fa from 'svelte-fa';
 
-	
 	interface Props {
 		route: FullNavTabRoute;
 		class?: string;
@@ -11,12 +10,7 @@
 		children?: import('svelte').Snippet;
 	}
 
-	let {
-		route,
-		class: itemClass = '',
-		forMobile = false,
-		children
-	}: Props = $props();
+	let { route, class: itemClass = '', forMobile = false, children }: Props = $props();
 </script>
 
 {#if route.action}

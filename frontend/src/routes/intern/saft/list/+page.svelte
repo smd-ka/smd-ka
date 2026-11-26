@@ -82,18 +82,22 @@
 		await pb.collection('saft').update(id, { paid });
 	}
 
-	let recipientEmails = $derived(filteredList
-		.map((x) => (typeof x.email === 'string' ? x.email.trim() : ''))
-		.filter((x) => x !== ''));
+	let recipientEmails = $derived(
+		filteredList
+			.map((x) => (typeof x.email === 'string' ? x.email.trim() : ''))
+			.filter((x) => x !== '')
+	);
 	let mailAddressesString = $derived(recipientEmails.join(';'));
-	let mailingList = $derived((() => {
-		// follow RFC 6068 strictly (commas and percent-encoding)
-		const params = new URLSearchParams();
-		// without "To", preferring "Bcc" only, to avoid exposing email addresses to each other
-		params.set('bcc', recipientEmails.join(','));
-		params.set('subject', 'SAFT');
-		return `mailto:?${params.toString()}`;
-	})());
+	let mailingList = $derived(
+		(() => {
+			// follow RFC 6068 strictly (commas and percent-encoding)
+			const params = new URLSearchParams();
+			// without "To", preferring "Bcc" only, to avoid exposing email addresses to each other
+			params.set('bcc', recipientEmails.join(','));
+			params.set('subject', 'SAFT');
+			return `mailto:?${params.toString()}`;
+		})()
+	);
 
 	const columns = [
 		'Angemeldet um',

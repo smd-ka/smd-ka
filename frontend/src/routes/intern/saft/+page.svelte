@@ -20,7 +20,7 @@
 
 <main class="container mx-auto">
 	<div class="card mt-8">
-		<h1 class="text-primary text-2xl md:text-4xl">Deine Saftanmeldungen</h1>
+		<h1 class="text-2xl text-primary md:text-4xl">Deine Saftanmeldungen</h1>
 		<p>
 			Wenn du dich für eine SAFT anmeldest, wird hier eine Übersicht über deine Anmeldungen
 			angezeigt. Deine persönlichen Daten werden nicht angezeigt. Wenn du deine Daten ändern
@@ -41,7 +41,7 @@
 			<div class="flex flex-col gap-8 py-8">
 				{#each records as record}
 					<div class="grid gap-4 md:gap-2">
-						<h3 class="text-primary text-lg md:text-2xl">{record.semester}</h3>
+						<h3 class="text-lg text-primary md:text-2xl">{record.semester}</h3>
 						<div>
 							<bold class="font-bold">An- und Abreise:</bold>
 							<div>

@@ -44,6 +44,6 @@
 
 <style>
 	.location-link[href]:hover {
-		@apply text-primary cursor-pointer;
+		@apply cursor-pointer text-primary;
 	}
 </style>

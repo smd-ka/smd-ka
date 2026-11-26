@@ -57,7 +57,7 @@
 	</section>
 
 	<section class="xl:pt-24">
-		<h1 class="font-caveat text-center normal-case">Wir freuen uns, für dich zu beten!</h1>
+		<h1 class="text-center font-caveat normal-case">Wir freuen uns, für dich zu beten!</h1>
 	</section>
 
 	<section id="form-section" class="pt-24 xl:px-80">

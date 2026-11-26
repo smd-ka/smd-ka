@@ -8,11 +8,11 @@
 		<div>Vielen lieben Dank liebes Küchen Team für eure Arbeit! Ihr seid die Besten!</div>
 		<div class="mt-2 rounded-md bg-gray-200 p-4">
 			Es haben sich: <br />
-			<bold class="text-primary font-bold">{data.totalCount} Personen</bold> (inkl. Referenten und
+			<bold class="font-bold text-primary">{data.totalCount} Personen</bold> (inkl. Referenten und
 			SAFT Orga) angemeldet. <br />
-			<bold class="text-primary font-bold">{data.vegetarianCount} Vegetarier</bold> angemeldet.
+			<bold class="font-bold text-primary">{data.vegetarianCount} Vegetarier</bold> angemeldet.
 			<br />
-			<bold class="text-primary font-bold">{data.cakeCount} Kuchen oder Ähnliches</bold> angemeldet.
+			<bold class="font-bold text-primary">{data.cakeCount} Kuchen oder Ähnliches</bold> angemeldet.
 		</div>
 	</div>
 

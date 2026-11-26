@@ -45,7 +45,7 @@
 		id="header_image"
 		role="img"
 		aria-label={title}
-		title={title}
+		{title}
 		class=" absolute top-0 {height} w-full bg-cover {bgPosition}"
 		style="background-image: url({imgSrc});"
 	></div>

@@ -4,12 +4,7 @@
 	import { sineInOut } from 'svelte/easing';
 	import { fade } from 'svelte/transition';
 
-	let {
-		src,
-		title,
-		subtitle,
-		children
-	} = $props();
+	let { src, title, subtitle, children } = $props();
 
 	let showSlide = $state(false);
 

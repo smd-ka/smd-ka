@@ -27,14 +27,18 @@
 		>TOGETHER FOR THE KINGDOM // 09.-11. Januar 2026</span
 	>
 	{#if loggedIn}
-		<p class="text-primary py-6 text-xl">
+		<p class="py-6 text-xl text-primary">
 			Schön, dass du dabei bist {pb.authStore.model?.name}!
 		</p>
 	{/if}
-	<form id="form" class="my-4 flex flex-col gap-4" onsubmit={async (e) => {
-						e.preventDefault();
-						await _post_regiokon_signup();
-					}}>
+	<form
+		id="form"
+		class="my-4 flex flex-col gap-4"
+		onsubmit={async (e) => {
+			e.preventDefault();
+			await _post_regiokon_signup();
+		}}
+	>
 		<!-- Section for users that are not logged in -->
 		<!-- Fields: name surname email phone gender  -->
 		{#if !loggedIn}

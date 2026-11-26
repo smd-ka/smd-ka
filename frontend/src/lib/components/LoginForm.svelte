@@ -4,7 +4,6 @@
 -->
 
 <script lang="ts">
-
 	import { getErrorMessage, pb, type UserRecord } from '$lib/pocketbase';
 	import loadingSpinner from '$lib/assets/loading_spinner.gif';
 	import { goto } from '$app/navigation';
