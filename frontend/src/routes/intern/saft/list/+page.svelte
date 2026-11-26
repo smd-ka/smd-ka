@@ -255,7 +255,7 @@
 					<div><b>{column}</b></div>
 				{/each}
 
-				{#each filteredList as registration}
+				{#each filteredList as registration (registration.id)}
 					<div>
 						{dayjs(registration.created).format('DD.MM.YYYY HH:mm')}
 					</div>
