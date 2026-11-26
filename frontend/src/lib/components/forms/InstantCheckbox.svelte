@@ -5,7 +5,7 @@
 
 
 	// lambda s.t. exception is thrown through
-	
+
 	interface Props {
 		id: string;
 		checked: boolean;
@@ -39,7 +39,12 @@
 </script>
 
 <div class="flex items-start gap-4 py-1">
-	<input disabled={loading} bind:checked={checked} onchange={onChange} type="checkbox" />
+	<input
+		disabled={loading}
+		bind:checked={checked}
+		onchange={onChange}
+		type="checkbox"
+	/>
 	{#if loading}
 		<img class="h-4 w-4" src={loadingSpinner} alt="loading" />
 	{:else if hasError}
