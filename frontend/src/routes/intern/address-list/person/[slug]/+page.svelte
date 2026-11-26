@@ -1,7 +1,6 @@
 <script lang="ts">
-	import { page } from '$app/stores';
+	import { page } from '$app/state';
 	import { pb } from '$lib/pocketbase';
-	import { onMount } from 'svelte';
 	import defaultAvatar from '$lib/assets/user_default.png';
 	import {
 		faBirthdayCake,
@@ -20,13 +19,12 @@
 
 	let record: any = $state();
 
-	onMount(async () => {
-		page.subscribe((value) => {
-			if (!value) return;
-			pb.collection('users')
-				.getOne(value.params.slug)
-				.then((res) => (record = res));
-		});
+	// re-fetch on slug change
+	$effect(() => {
+		const slug = page.params.slug;
+		pb.collection('users')
+			.getOne(slug)
+			.then((res) => (record = res));
 	});
 
 	const src = (
@@ -36,15 +34,8 @@
 		collectionName: string
 	) => {
 		if (avatar && id)
-			return pb.files.getUrl(
-				{
-					collectionId: collectionId,
-					collectionName: collectionName,
-					id: id
-				},
-				avatar,
-				{ thumb: '200x200' }
-			);
+			return pb.files.getUrl({ collectionId, collectionName, id }, avatar, { thumb: '200x200' });
+
 		return defaultAvatar;
 	};
 </script>
@@ -83,12 +74,7 @@
 							{record.phonenumber}
 						</a>
 					</div>
-					<a
-						class="fa"
-						href={sigHref}
-						target="_blank"
-						rel="noreferrer"
-					>
+					<a class="fa" href={sigHref} target="_blank" rel="noreferrer">
 						<Fa icon={faSignalMessenger} />
 						mit Signal anschreiben
 					</a>
