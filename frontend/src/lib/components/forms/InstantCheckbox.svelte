@@ -30,8 +30,8 @@
 		} catch (e) {
 			console.error(e);
 			hasError = true;
-			onerror?.({ id });
 			checked = !checked; // revert
+			onerror?.({ id });
 		} finally {
 			loading = false;
 		}
