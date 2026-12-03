@@ -9,20 +9,20 @@ import { applyAction } from '$app/forms';
  * @returns The response from the logout endpoint
  */
 export async function logout(action: string = '/account/logout'): Promise<Response> {
-    // Make a direct POST request to the logout endpoint
-    const response = await fetch(action, {
-        method: 'POST',
-        headers: {
-            'Content-Type': 'application/x-www-form-urlencoded',
-        },
-    });
-    const result = await response.json().catch(() => ({}));
+	// Make a direct POST request to the logout endpoint
+	const response = await fetch(action, {
+		method: 'POST',
+		headers: {
+			'Content-Type': 'application/x-www-form-urlencoded'
+		}
+	});
+	const result = await response.json().catch(() => ({}));
 
-    // After confirm, also apply logout locally
-    pb.authStore.clear();
+	// After confirm, also apply logout locally
+	pb.authStore.clear();
 
-    // Apply the action result to handle any redirects or special responses
-    await applyAction(result);
+	// Apply the action result to handle any redirects or special responses
+	await applyAction(result);
 
-    return response;
+	return response;
 }

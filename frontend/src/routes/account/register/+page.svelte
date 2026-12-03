@@ -12,14 +12,15 @@
 	import TelephoneInputField from '$lib/components/forms/TelephoneInputField.svelte';
 	import Fa from 'svelte-fa';
 
-	let loading = false;
-	let emailError: 'invalid' | 'taken' | undefined;
-	let passwordError: 'not matching' | 'too short' | undefined;
-	let unknowError = false;
+	let loading = $state(false);
+	let emailError: 'invalid' | 'taken' | undefined = $state();
+	let passwordError: 'not matching' | 'too short' | undefined = $state();
+	let unknowError = $state(false);
 
 	const convert = (str: string) => str.toLocaleLowerCase().replace(/[^\w]/gi, '');
 
 	const register = async (event: Event) => {
+		event.preventDefault();
 		const form = document.getElementById('form') as HTMLFormElement;
 		let formData = new FormData(form);
 		const email = formData.get('email')?.toString() || '';
@@ -67,7 +68,7 @@
 	<form
 		id="form"
 		class=" mt-8 grid w-full max-w-[28rem] gap-4 p-8 md:rounded-md md:border"
-		on:submit|preventDefault={register}
+		onsubmit={register}
 	>
 		<div class="flex justify-center text-7xl">
 			<Fa icon={faRightToBracket} />

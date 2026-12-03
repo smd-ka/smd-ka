@@ -1,10 +1,21 @@
 <script lang="ts">
-	export let disabled = false;
-	export let name = '';
-	export let value = '';
-	export let label = '';
-	export let required: boolean = false;
-	export let id = name;
+	interface Props {
+		disabled?: boolean;
+		name?: string;
+		value?: string;
+		label?: string;
+		required?: boolean;
+		id?: any;
+	}
+
+	let {
+		disabled = false,
+		name = '',
+		value = $bindable(''),
+		label = '',
+		required = false,
+		id = name
+	}: Props = $props();
 </script>
 
 <div class="relative">
@@ -20,7 +31,7 @@
 	/>
 	<label
 		for={id}
-		class="text-secondary-text absolute -top-2.5 left-3 bg-white px-1 opacity-100 transition-all duration-100 peer-placeholder-shown:opacity-0"
+		class="absolute -top-2.5 left-3 bg-white px-1 text-secondary-text opacity-100 transition-all duration-100 peer-placeholder-shown:opacity-0"
 	>
 		{label}
 	</label>

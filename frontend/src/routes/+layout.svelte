@@ -30,7 +30,7 @@
 		SAFT_COORDINATOR
 	} from '$lib/pocketbase';
 	import ifes from '$lib/assets/logos/ifes.png';
-	import { page } from '$app/stores';
+	import { page } from '$app/state';
 	import { blur, slide } from 'svelte/transition';
 	import { headerImageHeight } from '$lib/stores';
 	import { INSTAGRAM_URL } from '$lib/links';
@@ -42,18 +42,23 @@
 	import dayjs from 'dayjs';
 	import 'dayjs/locale/de';
 	import Fa from 'svelte-fa';
+	interface Props {
+		children?: import('svelte').Snippet;
+	}
+
+	let { children }: Props = $props();
 
 	dayjs.locale('de');
 
-	let showMenu = false;
+	let showMenu = $state(false);
 	let src = getAvatarUrl();
-	let isValid = pb.authStore.isValid;
+	let isValid = $state(pb.authStore.isValid);
 
 	pb.authStore.onChange(() => {
 		isValid = pb.authStore.isValid;
 		src = getAvatarUrl();
 	});
-	let scrollY: number;
+	let scrollY: number = $state();
 	const navbarHeight = 72;
 	let loading = false;
 
@@ -222,7 +227,10 @@
 			<div class="flex items-center gap-2 text-white lg:hidden">
 				<button
 					class="text-3xl md:text-4xl"
-					on:click|stopPropagation={() => (showMenu = !showMenu)}
+					onclick={(e) => {
+						e.stopPropagation();
+						showMenu = !showMenu;
+					}}
 				>
 					{#if showMenu}
 						<div in:blur>
@@ -236,7 +244,7 @@
 				</button>
 			</div>
 
-			<a class=" py-2" on:click={() => (showMenu = false)} href="/">
+			<a class=" py-2" onclick={() => (showMenu = false)} href="/">
 				<img class="max-h-7" src={logo} alt="SMD Logo" />
 			</a>
 			<!-- Pseudo Element to center logo -->
@@ -259,7 +267,7 @@
 		{#if showMenu}
 			<nav
 				use:click_outside
-				on:outsideclick={() => (showMenu = false)}
+				onoutsideclick={() => (showMenu = false)}
 				transition:slide={{ duration: 200, easing: sineInOut }}
 				class="mobile-nav-height absolute top-0 z-0 mt-[4.5rem] w-fit max-w-full overflow-scroll bg-grey p-4 pb-8 text-gray-300 lg:hidden"
 			>
@@ -280,7 +288,7 @@
 					</a>
 				</h3>
 				{#if !isValid}
-					<button on:click={() => (showMenu = false)}>
+					<button onclick={() => (showMenu = false)}>
 						<h3 class="text-white">
 							<a class="flex items-center gap-2" href="/intern">
 								Anmelden
@@ -296,7 +304,7 @@
 	<!-- -------- begin content --------- -->
 
 	<div class=" flex-[1_1_auto]">
-		<slot />
+		{@render children?.()}
 	</div>
 
 	<!-- -------- begin footer --------- -->

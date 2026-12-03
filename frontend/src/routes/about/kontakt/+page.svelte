@@ -17,11 +17,12 @@
 	import iPhoneMockupInstagram from '$lib/assets/pages/about/kontakt/mockup_instagram.jpg';
 	import { SIGNAL_GROUP_URL, INSTAGRAM_URL } from '$lib/links';
 
-	let success = false;
-	let error = false;
-	let loading = false;
+	let success = $state(false);
+	let error = $state(false);
+	let loading = $state(false);
 
 	async function sendMail(event: Event) {
+		event.preventDefault();
 		loading = true;
 		error = false;
 		const form = document.getElementById('form') as HTMLFormElement;
@@ -130,7 +131,7 @@
 	</section>
 
 	<section class="xl:pt-24">
-		<h1 class="font-caveat text-center normal-case">Wir freuen uns von dir zu hören!</h1>
+		<h1 class="text-center font-caveat normal-case">Wir freuen uns von dir zu hören!</h1>
 
 		<div class="grid gap-x-4 text-xl xl:grid-cols-[1r_2fr]">
 			<p class="xl:justify-self-end">Egal ob du…</p>
@@ -148,7 +149,7 @@
 
 	<section id="form-section" class="pt-24 xl:px-80">
 		<h2 class="text-center max-sm:text-3xl">Kontaktformular</h2>
-		<form id="form" class="flex flex-col gap-6" on:submit|preventDefault={sendMail}>
+		<form id="form" class="flex flex-col gap-6" onsubmit={sendMail}>
 			<TextInput name="name" label="Name" required />
 			<TextInput name="subject" label="Betreff" required />
 			<EmailInput name="email" label="Deine E-Mail-Addresse" required />

@@ -14,7 +14,7 @@
 
 <HeroShot height={'h-[70svh]'} imgSrc={church} bgPosition={'bg-[center_50%]'}></HeroShot>
 <main class="container mx-auto px-4 py-12">
-	<h1 class="font-caveat text-primary text-center normal-case">
+	<h1 class="text-center font-caveat normal-case text-primary">
 		"Die SMD ist das Bindeglied zwischen Campus und Gemeinde"
 	</h1>
 
@@ -29,7 +29,7 @@
 		Ortsgemeinden, angewiesen auf deren Gebet und Unterstützung.
 		<br />
 
-		<a class="text-primary fa" href="https://www.smd.org/smd/ueber-uns/smd-und-gemeinde">
+		<a class="fa text-primary" href="https://www.smd.org/smd/ueber-uns/smd-und-gemeinde">
 			<Fa icon={faArrowRight} />
 			Lies mehr, was die Zusammenarbeit von SMD und Gemeinden ausmacht.
 		</a>

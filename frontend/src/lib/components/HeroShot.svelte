@@ -2,10 +2,21 @@
 	import { onDestroy, onMount } from 'svelte';
 	import { headerImageHeight } from '$lib/stores';
 
-	export let imgSrc: string;
-	export let bgPosition: string = 'bg-center';
-	export let height: string = 'h-dvh';
-	export let title: string = '';
+	interface Props {
+		imgSrc: string;
+		bgPosition?: string;
+		height?: string;
+		title?: string;
+		children?: import('svelte').Snippet;
+	}
+
+	let {
+		imgSrc,
+		bgPosition = 'bg-center',
+		height = 'h-dvh',
+		title = '',
+		children
+	}: Props = $props();
 
 	let resizeObserver: ResizeObserver;
 
@@ -34,9 +45,9 @@
 		id="header_image"
 		role="img"
 		aria-label={title}
-		title={title}
+		{title}
 		class=" absolute top-0 {height} w-full bg-cover {bgPosition}"
 		style="background-image: url({imgSrc});"
 	></div>
-	<slot />
+	{@render children?.()}
 </section>

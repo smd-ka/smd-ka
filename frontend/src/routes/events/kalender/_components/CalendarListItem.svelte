@@ -3,7 +3,11 @@
 	import { formatEventDateRange, getEventImageSrc } from '$lib/calendar';
 	import type { CalendarEvent } from '$lib/models';
 
-	export let event: CalendarEvent;
+	interface Props {
+		event: CalendarEvent;
+	}
+
+	let { event }: Props = $props();
 </script>
 
 <div class="flex flex-col items-center lg:px-8">
@@ -17,11 +21,7 @@
 
 <div class="event-card grid gap-2 lg:grid-cols-2">
 	<a class="lg:order-last" href={'/events/kalender/' + event.id}>
-		<img
-			src={getEventImageSrc(event)}
-			class="w-full object-cover"
-			alt={event.title}
-		/>
+		<img src={getEventImageSrc(event)} class="w-full object-cover" alt={event.title} />
 	</a>
 	<div>
 		<div class="py-2 text-sm text-gray-700">
@@ -36,11 +36,7 @@
 		{#if event.location}
 			<div class="font-bold">
 				Ort:
-				<a
-					href={event.location_url || null}
-					target="_blank"
-					rel="noopener"
-					class="location-link">
+				<a href={event.location_url || null} target="_blank" rel="noopener" class="location-link">
 					{event.location}
 				</a>
 			</div>

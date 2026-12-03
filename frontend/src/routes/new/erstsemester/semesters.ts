@@ -48,27 +48,27 @@ export interface Semester {
 const KIT_SEMESTER: Record<SemesterKey, DehydratedSemester> = {
 	'2025-WS': {
 		lectureStart: '2025-10-13',
-		lectureEnd: '2026-02-14',
+		lectureEnd: '2026-02-14'
 	},
 	'2026-SS': {
 		lectureStart: '2026-04-20',
-		lectureEnd: '2026-08-01',
+		lectureEnd: '2026-08-01'
 	},
 	'2026-WS': {
 		lectureStart: '2026-10-26',
-		lectureEnd: '2027-02-20',
+		lectureEnd: '2027-02-20'
 	},
 	'2027-SS': {
 		lectureStart: '2027-04-19',
-		lectureEnd: '2027-07-31',
+		lectureEnd: '2027-07-31'
 	},
 	'2027-WS': {
 		lectureStart: '2027-10-25',
-		lectureEnd: '2028-02-19',
+		lectureEnd: '2028-02-19'
 	},
 	'2028-SS': {
 		lectureStart: '2028-04-18',
-		lectureEnd: '2028-07-29',
+		lectureEnd: '2028-07-29'
 	}
 };
 
@@ -88,7 +88,7 @@ export function lookupSemester(key: SemesterKey): Semester {
 		start_year: Number(yearStr),
 		kind,
 		lectureStart: dayjs(data.lectureStart).toDate(),
-		lectureEnd: dayjs(data.lectureEnd).toDate(),
+		lectureEnd: dayjs(data.lectureEnd).toDate()
 	};
 }
 

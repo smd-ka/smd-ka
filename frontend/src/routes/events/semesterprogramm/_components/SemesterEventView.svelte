@@ -1,7 +1,10 @@
 <script lang="ts">
-	export let events: SemesterEvent[] = [];
-
 	import dayjs from 'dayjs';
+	interface Props {
+		events?: SemesterEvent[];
+	}
+
+	let { events = [] }: Props = $props();
 
 	type SemesterEvent = {
 		id: string;

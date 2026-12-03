@@ -8,41 +8,39 @@
 	import Fa from 'svelte-fa';
 	import UrlInput from '$lib/components/forms/UrlInput.svelte';
 	import { goto } from '$app/navigation';
-	import {
-		_duplicateEvent,
-		_eventStore,
-		_handleDates,
-		_shownEvent
-	} from './+page';
+	import { _duplicateEvent, _eventStore, _handleDates, _shownEvent } from './+page';
 	import type { CalendarEvent } from '$lib/models';
 	import CalendarCategorySelect from './calendarCategorySelect.svelte';
 	import { onMount } from 'svelte';
 
-	let src = '';
-	let image: undefined | File = undefined;
-	let loading = false;
-	let dateError: string = '';
-	let error = undefined;
+	let src = $state('');
+	let image: undefined | File = $state(undefined);
+	let loading = $state(false);
+	let dateError: string = $state('');
+	let error = $state(undefined);
 
 	// Set the preview image from duplicateEvent when it changes
-	$: if ($_duplicateEvent?.image) {
-		src = pb.files.getUrl(
-			{
-				collectionId: $_duplicateEvent.collectionId,
-				collectionName: $_duplicateEvent.collectionName,
-				id: $_duplicateEvent.id
-			},
-			$_duplicateEvent.image
-		);
-		fetch(src)
-			.then((res) => res.blob())
-			.then((blob) => {
-				image = new File([blob], $_duplicateEvent.image, { type: blob.type });
-			});
-	} else if (!image) {
-		// Only clear src if no new image is selected
-		src = '';
-	}
+	$effect(() => {
+		const duplicateEvent = $_duplicateEvent;
+		if (duplicateEvent?.image) {
+			src = pb.files.getUrl(
+				{
+					collectionId: duplicateEvent.collectionId,
+					collectionName: duplicateEvent.collectionName,
+					id: duplicateEvent.id
+				},
+				duplicateEvent.image
+			);
+			fetch(src)
+				.then((res) => res.blob())
+				.then((blob) => {
+					image = new File([blob], duplicateEvent.image, { type: blob.type });
+				});
+		} else if (!image) {
+			// Only clear src if no new image is selected
+			src = '';
+		}
+	});
 
 	const showPreview = (event: Event) => {
 		const files = (event.target as HTMLInputElement).files;
@@ -94,7 +92,14 @@
 	{/if}
 	<div class="pb-2">Mit * markierte Felder sind Pflichtfelder.</div>
 
-	<form class="grid gap-4 md:grid-cols-2" id="form" on:submit|preventDefault={createEvent}>
+	<form
+		class="grid gap-4 md:grid-cols-2"
+		id="form"
+		onsubmit={async (e) => {
+			e.preventDefault();
+			await createEvent();
+		}}
+	>
 		{#if error}
 			<div class="col-span-full">
 				<h3>Es ist ein Fehler aufgetreten:</h3>
@@ -119,7 +124,7 @@
 
 		<div>
 			<DateTimeInput
-				value={$_duplicateEvent?.start_date_time}
+				initialValue={$_duplicateEvent?.start_date_time}
 				required
 				name="start_date_time"
 				disabled={loading}
@@ -131,7 +136,7 @@
 			</b>
 		</div>
 		<DateTimeInput
-			value={$_duplicateEvent?.end_date_time}
+			initialValue={$_duplicateEvent?.end_date_time}
 			required
 			name="end_date_time"
 			disabled={loading}>Datum und Uhrzeit (Ende)*</DateTimeInput
@@ -165,7 +170,7 @@
 					{#if src}
 						<div class="relative">
 							<div
-								class="bg-primary absolute bottom-0 right-0 rounded-full p-2 text-xl text-white shadow-lg"
+								class="absolute bottom-0 right-0 rounded-full bg-primary p-2 text-xl text-white shadow-lg"
 							>
 								<Fa icon={faPencil} />
 							</div>
@@ -178,14 +183,7 @@
 						</div>
 					{/if}
 				</div>
-				<input
-					type="file"
-					name="image"
-					id="image"
-					accept="image/*"
-					hidden
-					on:change={showPreview}
-				/>
+				<input type="file" name="image" id="image" accept="image/*" hidden onchange={showPreview} />
 			</label>
 			<b>Bitte achtet darauf, dass die Bilder nicht größer als 500 KB sind.</b><br />
 			<a

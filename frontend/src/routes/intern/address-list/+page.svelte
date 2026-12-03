@@ -2,6 +2,7 @@
 	import type { User } from '$lib/models';
 	import { pb } from '$lib/pocketbase';
 	import { onMount } from 'svelte';
+	import BlockLink from '$lib/components/BlockLink.svelte';
 	import defaultAvatar from '$lib/assets/user_default.png';
 	import {
 		faBirthdayCake,
@@ -20,27 +21,21 @@
 	import Fa from 'svelte-fa';
 	import { telHref, signalHref } from '$lib/profile.js';
 
-	export let data;
-	let records: User[];
-	let filteredRecords: User[];
+	let { data } = $props();
 	let error = false;
-	let loading = true;
+	let loading = $state(true);
 
 	// Search and filter state
-	let search = '';
-	let showAlumni = false;
-	let showRili = false;
-	let excludeAlumni = true;
+	let search = $state('');
+	let showAlumni = $state(false);
+	let showRili = $state(false);
+	let excludeAlumni = $state(true);
 
 	onMount(() => {
-		records = data.list;
-		// Apply initial filter (hide alumni by default)
-		handleSearch(search);
 		loading = false;
 	});
 
-	function handleSearch(searchTerm: string) {
-		if (!records) return;
+	function filterRecords(records: User[], searchTerm: string) {
 		searchTerm = searchTerm.toLocaleLowerCase();
 
 		// First filter by alumni status
@@ -54,7 +49,7 @@
 		}
 
 		// Then filter by search term
-		filteredRecords = baseRecords.filter((record) => {
+		return baseRecords.filter((record) => {
 			if (searchTerm === '') return true;
 			return (
 				record.name.toLowerCase().includes(searchTerm) ||
@@ -68,18 +63,12 @@
 		});
 	}
 
-	$: {
-		handleSearch(search);
-	}
-
-	$: showAlumni, handleSearch(search);
-	$: showRili, handleSearch(search);
-	$: excludeAlumni, handleSearch(search);
+	let filteredRecords = $derived.by(() => filterRecords(data.list, search));
 
 	// Function to generate contact vCard data
 	// TODO: Move to util file
 	// Maybe only export shown contacts?
-	function generateVCF(records) {
+	function generateVCF(records: User[]) {
 		return records
 			.map((record: User) => {
 				const notes = [];
@@ -110,7 +99,7 @@
 	}
 
 	function downloadVCF() {
-		const vcfData = generateVCF(records);
+		const vcfData = generateVCF(data.list);
 		const blob = new Blob([vcfData], { type: 'text/vcard;charset=utf-8' }); // Ensure UTF-8 encoding
 		const url = URL.createObjectURL(blob);
 		const a = document.createElement('a');
@@ -153,13 +142,13 @@
 	<div class="p-8">
 		<h1 class=" text-3xl md:text-4xl">SMD Adressliste</h1>
 		<p>
-			Hier findest du alle SMDler und SMDlerinnen, die sich in der Adressliste eingetragen haben (also hier im
-			internen Bereich registriert sind). Die Adressliste ist nur für den internen Gebrauch gedacht.
-			Bitte gehe verantwortungsvoll mit den Daten um.
+			Hier findest du alle SMDler und SMDlerinnen, die sich in der Adressliste eingetragen haben
+			(also hier im internen Bereich registriert sind). Die Adressliste ist nur für den internen
+			Gebrauch gedacht. Bitte gehe verantwortungsvoll mit den Daten um.
 		</p>
 		<button
 			class="mt-4 flex items-center gap-2 bg-black px-4 py-2 text-white"
-			on:click={downloadVCF}
+			onclick={downloadVCF}
 		>
 			Alle Kontakte herunterladen
 			<Fa class="text-xl" icon={faFileExport} />
@@ -181,7 +170,7 @@
 					{search === '' && !showAlumni && !showRili && !excludeAlumni
 					? 'border-sky-500 bg-sky-500 text-white '
 					: 'border-sky-500 bg-white text-sky-500 hover:bg-sky-100'}"
-				on:click={() => {
+				onclick={() => {
 					search = '';
 					showAlumni = false;
 					showRili = false;
@@ -195,7 +184,7 @@
 					{excludeAlumni
 					? 'border-orange-500 bg-orange-500 text-white'
 					: 'bg-orange border-orange-500 text-orange-500 hover:bg-orange-100'}"
-				on:click={() => {
+				onclick={() => {
 					excludeAlumni = !excludeAlumni;
 				}}
 			>
@@ -206,7 +195,7 @@
 					{showAlumni
 					? 'border-slate-500 bg-slate-500 text-white'
 					: 'border-slate-500 bg-white text-slate-500 hover:bg-slate-100'}"
-				on:click={() => {
+				onclick={() => {
 					showAlumni = !showAlumni;
 				}}
 			>
@@ -217,7 +206,7 @@
 					{showRili
 					? 'border-emerald-500 bg-emerald-500 text-white'
 					: 'border-emerald-500 bg-white text-emerald-500 hover:bg-emerald-100'}"
-				on:click={() => {
+				onclick={() => {
 					showRili = !showRili;
 				}}
 			>
@@ -235,7 +224,7 @@
 			{@const fullName = `${record.name.trim()} ${record.surname.trim()}`}
 			{@const phoneHref = telHref(record.phonenumber)}
 			{@const signalLink = signalHref(record.phonenumber)}
-			<a class="!no-underline" href={`/intern/address-list/person/${record.id}`}>
+			<BlockLink class="cursor-pointer !no-underline">
 				<div
 					class=" grid grid-cols-[3rem_1fr_1rem_1rem] items-center gap-4 rounded-md bg-slate-100 px-4 py-2 md:grid-cols-[3rem_3fr_2fr_1rem] md:text-lg xl:grid-cols-[3rem_3fr_2fr_2fr_1rem]"
 				>
@@ -246,7 +235,9 @@
 					/>
 					<div>
 						<span class="text-xl">
-							{fullName}
+							<a data-main-link href={`/intern/address-list/person/${record.id}`}>
+								{fullName}
+							</a>
 						</span>
 						{#if record.alumni}
 							<span class="text-sm text-gray-500"> (Alumni) </span>
@@ -315,7 +306,7 @@
 
 					<Fa icon={faChevronRight} />
 				</div>
-			</a>
+			</BlockLink>
 		{/each}
 	{/if}
 </main>

@@ -1,6 +1,10 @@
 <script lang="ts">
-	// example: "von der SAFT"
-	export let location: string = '';
+	interface Props {
+		// example: "von der SAFT"
+		location?: string;
+	}
+
+	let { location = '' }: Props = $props();
 </script>
 
 Anmerkung des Public Relations und IT-Teams: Es werden generell nur Bilder veröffentlicht, auf denen

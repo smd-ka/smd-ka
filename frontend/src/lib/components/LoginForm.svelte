@@ -4,18 +4,21 @@
 -->
 
 <script lang="ts">
-	export let title: string = 'SMD-KA intern';
-	export let showAccountCreation: boolean = true;
-	export let redirectTo: string | null = null;
-
 	import { getErrorMessage, pb, type UserRecord } from '$lib/pocketbase';
 	import loadingSpinner from '$lib/assets/loading_spinner.gif';
 	import { goto } from '$app/navigation';
+	interface Props {
+		title?: string;
+		showAccountCreation?: boolean;
+		redirectTo?: string | null;
+	}
 
-	let email = '';
-	let password = '';
-	let loading = false;
-	let errorMessage = '';
+	let { title = 'SMD-KA intern', showAccountCreation = true, redirectTo = null }: Props = $props();
+
+	let email = $state('');
+	let password = $state('');
+	let loading = $state(false);
+	let errorMessage = $state('');
 
 	const login = async () => {
 		loading = true;
@@ -71,7 +74,7 @@
 				<img src={loadingSpinner} class="h-32" alt="loading" />
 			</div>
 		{:else}
-			<form method="post" class="flex w-80 flex-col gap-4 p-4" on:submit={login}>
+			<form method="post" class="flex w-80 flex-col gap-4 p-4" onsubmit={login}>
 				<h2 class="text-center">{title}</h2>
 				<div class="relative">
 					<input
@@ -109,7 +112,7 @@
 					<p class="text-red-500">Ungültige E-Mail-Adresse oder Passwort</p>
 				{/if}
 				<button type="submit" class="bg-black py-2 text-white">Log in</button>
-				<button type="button" on:click={loginOAuth} class="border-2 border-black py-1.5"
+				<button type="button" onclick={loginOAuth} class="border-2 border-black py-1.5"
 					>Log in with OAuth</button
 				>
 				<a href="/account/reset" class="text-center text-sm text-gray-400 hover:underline"

@@ -21,7 +21,8 @@
 		13.11 bis 15.11.2026
 	</li>
 	<li>
-		<strong>Teilnahmebeitrag:</strong> 50 € (Ersties 25 €); bitte bis <strong>11.11.</strong> überweisen an:<br />
+		<strong>Teilnahmebeitrag:</strong> 50 € (Ersties 25 €); bitte bis <strong>11.11.</strong>
+		überweisen an:<br />
 		„Studentenmission in Deutschland“, IBAN: <code>DE26 5009 2100 0001 7549 39</code>,
 		Verwendungszweck: Bitte vollen Namen angeben<br />
 		Alternativ Barzahlung vor Ort, bitte passend.
@@ -55,19 +56,19 @@
 
 <h3>2) Packliste</h3>
 <ul>
-		<li>Bettwäsche</li>
-		<li>(wiedererkennbares) Geschirrtuch</li>
-		<li>Hausschuhe</li>
-		<li>deinen Lieblings Frühstück Brotaufstrich</li>
-		<li>Taschenlampe/Stirnlampe</li>
-		<li>Bibel</li>
-		<li>Klamotten, Handtuch, ggf. Sportzeug, festes Schuhwerk, Wetterfeste Kleidung</li>
-		<li>Badesachen</li>
-		<li>Brettspiele (ganz viele)</li>
-		<li>bei Bedarf Ohrenstöpsel/Schlafmaske</li>
-		<li>Maske falls vorhanden</li>
-		<li>gute Laune bitte mitbringen, dafür haben wir nicht gesorgt!</li>
-	</ul>
+	<li>Bettwäsche</li>
+	<li>(wiedererkennbares) Geschirrtuch</li>
+	<li>Hausschuhe</li>
+	<li>deinen Lieblings Frühstück Brotaufstrich</li>
+	<li>Taschenlampe/Stirnlampe</li>
+	<li>Bibel</li>
+	<li>Klamotten, Handtuch, ggf. Sportzeug, festes Schuhwerk, Wetterfeste Kleidung</li>
+	<li>Badesachen</li>
+	<li>Brettspiele (ganz viele)</li>
+	<li>bei Bedarf Ohrenstöpsel/Schlafmaske</li>
+	<li>Maske falls vorhanden</li>
+	<li>gute Laune bitte mitbringen, dafür haben wir nicht gesorgt!</li>
+</ul>
 <!-- ZELT SAFT
 <ul>
 	<li>Schlafsack und Isomatte/Luftmatratze</li>

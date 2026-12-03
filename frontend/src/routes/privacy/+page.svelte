@@ -7,14 +7,14 @@
 			Verantwortliche Stelle für diese Seite und damit für die Erhebung deiner Daten ist die
 			Studentenmission in Deutschland (SMD) e.V.:
 		</p>
-		<ul class="border-l-primary border-l-2 px-4 py-2 text-xl">
+		<ul class="border-l-2 border-l-primary px-4 py-2 text-xl">
 			<li>SMD e.V.</li>
 			<li>Universitätsstr. 30</li>
 			<li>35037 Marburg</li>
 		</ul>
 
 		<p>Unseren Datenschutzbeauftragten erreichts du unter:</p>
-		<ul class="border-l-primary border-l-2 px-4 py-2 text-xl">
+		<ul class="border-l-2 border-l-primary px-4 py-2 text-xl">
 			<li>Dr. Daniel Kötz</li>
 			<li><a class="text-primary" href="mailto:datenschutz@smd.org">datenschutz@smd.org</a></li>
 		</ul>

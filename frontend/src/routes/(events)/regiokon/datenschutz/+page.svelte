@@ -1,7 +1,7 @@
 <main class="container mx-auto py-24 text-lg">
 	<div class="container flex flex-col gap-6 px-4 xl:px-80">
 		<h1>Datenschutzerklärung (intern)</h1>
-		<p class="border-l-primary border-l-2 px-4 py-2">
+		<p class="border-l-2 border-l-primary px-4 py-2">
 			<b>Achtung:</b> Diese Datenschutzerklärung bezieht sich lediglich auf die Verarbeitung deiner
 			Daten im Bezug auf die Anmeldung für die Regiokon 2026. Unsere Datenschutzerklärung für die
 			Webseite an sich findet sich <a href="/datenschutz">hier</a>. Diese gilt in Ergänzung. Die
@@ -14,14 +14,14 @@
 			der Hochschul-SMD Karlsruhe und damit für die Erhebung deiner Daten ist die Studentenmission
 			in Deutschland (SMD) e.V.:
 		</p>
-		<ul class="border-l-primary border-l-2 px-4 py-2 text-xl">
+		<ul class="border-l-2 border-l-primary px-4 py-2 text-xl">
 			<li>SMD e.V.</li>
 			<li>Schützenstraße 39</li>
 			<li>35039 Marburg</li>
 		</ul>
 
 		<p>Unseren Datenschutzbeauftragten erreichts du unter:</p>
-		<ul class="border-l-primary border-l-2 px-4 py-2 text-xl">
+		<ul class="border-l-2 border-l-primary px-4 py-2 text-xl">
 			<li>Dr. Daniel Kötz</li>
 			<li><a href="mailto:datenschutz@smd.org">datenschutz@smd.org</a></li>
 		</ul>

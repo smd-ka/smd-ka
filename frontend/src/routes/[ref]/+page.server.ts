@@ -21,7 +21,7 @@ const permanentReferences: Record<string, string> = {
 	// added for testing
 	sose26: '/events/semesterprogramm/sose26',
 	// used on semester flyers as QR code
-	wise26: '/events/semesterprogramm/wise26_27',
+	wise26: '/events/semesterprogramm/wise26_27'
 };
 
 /**
@@ -30,7 +30,7 @@ const permanentReferences: Record<string, string> = {
 const POCKETBASE_ID_REGEX = /^[a-z0-9]{15}$/;
 
 // prerender static entries, while allowing dynamic entries
-export const prerender = "auto"; // auto -> mix of static and dynamic
+export const prerender = 'auto'; // auto -> mix of static and dynamic
 export const entries = () => Object.keys(permanentReferences).map((ref) => ({ ref }));
 
 export const load = ({ params }) => {

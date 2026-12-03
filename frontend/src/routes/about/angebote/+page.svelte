@@ -24,9 +24,9 @@
 	import { onDestroy, onMount } from 'svelte';
 	import CarouselSlideGermany from './CarouselSlideGermany.svelte';
 
-	let carouselKA;
-	let carouselGermany;
-	let mobileScreen = true;
+	let carouselKA = $state();
+	let carouselGermany = $state();
+	let mobileScreen = $state(true);
 
 	onMount(() => {
 		if (browser) {
@@ -52,12 +52,13 @@
 
 {#if browser}
 	<Carousel bind:this={carouselKA}>
-		<div
-			slot="prev"
-			class="absolute z-10 ml-4 flex h-[50svh] items-center text-3xl text-white lg:text-5xl xl:h-[76svh]"
-		>
-			<button on:click={carouselKA.goToPrev}> <Fa icon={faChevronLeft} /></button>
-		</div>
+		{#snippet prev()}
+			<div
+				class="absolute z-10 ml-4 flex h-[50svh] items-center text-3xl text-white lg:text-5xl xl:h-[76svh]"
+			>
+				<button onclick={carouselKA.goToPrev}> <Fa icon={faChevronLeft} /></button>
+			</div>
+		{/snippet}
 
 		<CarouselSlide
 			title="SMD-Abend"
@@ -148,12 +149,13 @@
 			</p>
 		</CarouselSlide>
 
-		<div
-			slot="next"
-			class="absolute right-0 z-10 mr-4 flex h-[50svh] items-center text-3xl text-white lg:text-5xl xl:h-[76svh]"
-		>
-			<button on:click={carouselKA.goToNext}> <Fa icon={faChevronRight} /></button>
-		</div>
+		{#snippet next()}
+			<div
+				class="absolute right-0 z-10 mr-4 flex h-[50svh] items-center text-3xl text-white lg:text-5xl xl:h-[76svh]"
+			>
+				<button onclick={carouselKA.goToNext}> <Fa icon={faChevronRight} /></button>
+			</div>
+		{/snippet}
 	</Carousel>
 {/if}
 
@@ -168,7 +170,7 @@
 	</section>
 
 	<section>
-		<h3 class="text-primary pb-2">Es gibt vieles zu entdecken ...</h3>
+		<h3 class="pb-2 text-primary">Es gibt vieles zu entdecken ...</h3>
 		<p>
 			... und wie findet man da jetzt <b>Anschluss?</b> Am besten einfach beim nächsten Treffen in Person
 			vorbeischauen. Besonders empfehlen wir dir unsere SMD-Abende, die (unterm Semester) alle zwei Wochen
@@ -178,14 +180,14 @@
 		</p>
 		<div class="mx-auto grid max-w-fit gap-4 py-4 text-2xl md:grid-cols-2 md:gap-16">
 			<a
-				class="bg-primary flex items-center gap-2 px-4 py-2 text-white no-underline hover:underline"
+				class="flex items-center gap-2 bg-primary px-4 py-2 text-white no-underline hover:underline"
 				href="/about/kontakt"
 			>
 				<Fa icon={faChevronRight} />
 				Bleib in Kontakt</a
 			>
 			<a
-				class="border-grey text-grey flex items-center gap-2 border-2 px-4 py-2 no-underline hover:underline"
+				class="flex items-center gap-2 border-2 border-grey px-4 py-2 text-grey no-underline hover:underline"
 				href="/about/us"
 			>
 				<Fa icon={faChevronRight} />
@@ -208,9 +210,11 @@
 				arrows={mobileScreen}
 				bind:this={carouselGermany}
 			>
-				<div slot="prev" class="text-grey grid items-center p-4 text-3xl lg:text-5xl">
-					<button on:click={carouselGermany.goToPrev}> <Fa icon={faChevronLeft} /></button>
-				</div>
+				{#snippet prev()}
+					<div class="grid items-center p-4 text-3xl text-grey lg:text-5xl">
+						<button onclick={carouselGermany.goToPrev}> <Fa icon={faChevronLeft} /></button>
+					</div>
+				{/snippet}
 				<CarouselSlideGermany image={mentoring} title="Mentoring" link="https://mentoring.smd.org/">
 					Das Studium ist kein Spaziergang. Besser passt wohl das Bild einer Bergtour mit
 					Engstellen, Geröllfeldern und so manchem Auf und Ab. Da ist es gut, mit erfahrenen
@@ -231,9 +235,11 @@
 					Dieses Angebot der Arbeitsgemeinschaft christlicher Pädagogen bietet Vernetzung,
 					Unterstützung und Ermutigung für Lehramtsstudierende, Referendare und junge Lehrkräfte.
 				</CarouselSlideGermany>
-				<div slot="next" class="text-grey grid items-center p-4 text-3xl lg:text-5xl">
-					<button on:click={carouselGermany.goToNext}> <Fa icon={faChevronRight} /></button>
-				</div>
+				{#snippet next()}
+					<div class="grid items-center p-4 text-3xl text-grey lg:text-5xl">
+						<button onclick={carouselGermany.goToNext}> <Fa icon={faChevronRight} /></button>
+					</div>
+				{/snippet}
 			</Carousel>
 		{/if}
 	</div>

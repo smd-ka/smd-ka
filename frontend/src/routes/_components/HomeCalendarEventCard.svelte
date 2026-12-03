@@ -4,7 +4,11 @@
 	import { formatEventDateRange, getEventImageSrc } from '$lib/calendar';
 	import type { CalendarEvent } from '$lib/models';
 
-	export let event: CalendarEvent;
+	interface Props {
+		event: CalendarEvent;
+	}
+
+	let { event }: Props = $props();
 </script>
 
 <div class="group flex h-full flex-col">
@@ -40,6 +44,6 @@
 
 <style>
 	.location-link[href]:hover {
-		@apply text-primary cursor-pointer;
+		@apply cursor-pointer text-primary;
 	}
 </style>

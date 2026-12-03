@@ -19,19 +19,27 @@
 	import loadingSpinner from '$lib/assets/loading_spinner_white.gif';
 	import CalendarCategorySelect from './calendarCategorySelect.svelte';
 	import { _eventStore } from './+page';
-	export let shownEvent: CalendarEvent;
-	export let loading = false;
-	export let updated = false;
+	interface Props {
+		shownEvent: CalendarEvent;
+		loading?: boolean;
+		updated?: boolean;
+	}
 
-	let src = '';
+	let {
+		shownEvent = $bindable(),
+		loading = $bindable(false),
+		updated = $bindable(false)
+	}: Props = $props();
+
+	let src = $state('');
 	let image: undefined | File = undefined;
-	let dateError: string = '';
-	let error = undefined;
+	let dateError: string = $state('');
+	let error = $state(undefined);
 
 	// Change detection variables
-	let hasChanges = false;
+	let hasChanges = $state(false);
 	let initialFormData = new Map();
-	let formElement: HTMLFormElement;
+	let formElement: HTMLFormElement = $state();
 	let initialImageSrc = '';
 
 	const showPreview = (event: Event) => {
@@ -101,7 +109,7 @@
 		checkForChanges();
 	};
 
-	$: {
+	$effect(() => {
 		if (shownEvent?.image) {
 			src = pb.files.getUrl(
 				{
@@ -114,12 +122,14 @@
 		} else {
 			src = '';
 		}
-	}
+	});
 
 	// Re-initialize tracking when shownEvent changes
-	$: if (shownEvent && formElement) {
-		setTimeout(() => initializeFormTracking(), 0);
-	}
+	$effect(() => {
+		if (shownEvent && formElement) {
+			setTimeout(() => initializeFormTracking(), 0);
+		}
+	});
 
 	async function updateEvent() {
 		loading = true;
@@ -177,7 +187,7 @@
 	<div class="flex items-center gap-4">
 		<button
 			class="fa"
-			on:click={() => {
+			onclick={() => {
 				_duplicateEvent.set(shownEvent);
 				_shownEvent.set(undefined);
 			}}
@@ -196,9 +206,12 @@
 	class="grid gap-4 md:grid-cols-2"
 	id="form"
 	bind:this={formElement}
-	on:submit|preventDefault={updateEvent}
-	on:input={handleInputChange}
-	on:change={handleInputChange}
+	onsubmit={async (e) => {
+		e.preventDefault();
+		await updateEvent();
+	}}
+	oninput={handleInputChange}
+	onchange={handleInputChange}
 	use:initializeFormTracking
 >
 	{#if error}
@@ -222,7 +235,7 @@
 
 	<div>
 		<DateTimeInput
-			value={shownEvent.start_date_time}
+			initialValue={shownEvent.start_date_time}
 			required
 			name="start_date_time"
 			disabled={loading}
@@ -234,7 +247,12 @@
 		</b>
 	</div>
 
-	<DateTimeInput value={shownEvent.end_date_time} required name="end_date_time" disabled={loading}>
+	<DateTimeInput
+		initialValue={shownEvent.end_date_time}
+		required
+		name="end_date_time"
+		disabled={loading}
+	>
 		Datum und Uhrzeit (Ende)*
 	</DateTimeInput>
 	<TextInput value={shownEvent.location} name="location" label="Ort" disabled={loading} />
@@ -270,7 +288,7 @@
 				{#if src}
 					<div class="relative">
 						<div
-							class="bg-primary absolute bottom-0 right-0 rounded-full p-2 text-xl text-white shadow-lg"
+							class="absolute bottom-0 right-0 rounded-full bg-primary p-2 text-xl text-white shadow-lg"
 						>
 							<Fa icon={faPencil} />
 						</div>
@@ -283,7 +301,7 @@
 					</div>
 				{/if}
 			</div>
-			<input type="file" name="image" id="image" accept="image/*" hidden on:change={showPreview} />
+			<input type="file" name="image" id="image" accept="image/*" hidden onchange={showPreview} />
 		</label>
 		<b>Bitte achtet darauf, dass die Bilder nicht größer als 500 KB sind.</b><br />
 		<a
@@ -298,7 +316,7 @@
 	<div class="col-span-full flex justify-end gap-8">
 		<button
 			type="button"
-			on:click={deleteEvent}
+			onclick={deleteEvent}
 			disabled={loading}
 			class="col-span-full flex w-fit items-center justify-center gap-2 place-self-end bg-red-500 p-4 text-white disabled:cursor-not-allowed disabled:opacity-50"
 		>

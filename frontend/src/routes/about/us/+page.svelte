@@ -11,7 +11,11 @@
 	import Saos from 'saos';
 	import Fa from 'svelte-fa';
 
-	export let data: PageData;
+	interface Props {
+		data: PageData;
+	}
+
+	let { data }: Props = $props();
 
 	const src = (image: string, id: string, collectionId: string, collectionName: string) => {
 		return pb.files.getUrl(
@@ -95,10 +99,10 @@
 						kommt. - Euer Leitungsteam
 					</p>
 					<p class="xl:pt-12">
-						<b>Mattis</b>, 24, puzzelt gerne und studiert im
-						Master Informatik am KIT.
+						<b>Mattis</b>, 24, puzzelt gerne und studiert im Master Informatik am KIT.
 						<br />
-						<b>Daniel</b>, 27, geht gerne Radfahren und studiert im Master Sportwissenschaften am KIT.
+						<b>Daniel</b>, 27, geht gerne Radfahren und studiert im Master Sportwissenschaften am
+						KIT.
 						<br />
 					</p>
 				</div>

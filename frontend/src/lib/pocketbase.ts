@@ -5,26 +5,27 @@ const API_URL: string = import.meta.env.VITE_API_URL;
 
 export const pb = new PocketBase(API_URL);
 
-export const ANY_LOGGED_IN = 'ANY_LOGGED_IN';  // "virtual role"
+export const ANY_LOGGED_IN = 'ANY_LOGGED_IN'; // "virtual role"
 export const SAFT_COORDINATOR = 'saftcoordinator';
 export const PRIT_RESPONSABLE = 'pritresponsable';
 export const REGIOKON_COORDINATOR = 'regiokoncordina';
 
 export type MaybeModel = BaseModel | null | undefined;
-export type Role = typeof ANY_LOGGED_IN | typeof SAFT_COORDINATOR | typeof PRIT_RESPONSABLE | typeof REGIOKON_COORDINATOR;
+export type Role =
+	| typeof ANY_LOGGED_IN
+	| typeof SAFT_COORDINATOR
+	| typeof PRIT_RESPONSABLE
+	| typeof REGIOKON_COORDINATOR;
 
 // argument "model" is there to make the function reactive
 // intended use in Svelte code: userHasRole($currentUser, requiredRole)
 export function userHasRole(model: MaybeModel, role: Role | null | undefined): boolean {
-	const noRoleRequired = role === null || role === undefined
-	if (noRoleRequired)
-		return true;
-	const userNotLoggedIn = model === null || model == undefined
-	if (userNotLoggedIn)
-		return false;
+	const noRoleRequired = role === null || role === undefined;
+	if (noRoleRequired) return true;
+	const userNotLoggedIn = model === null || model == undefined;
+	if (userNotLoggedIn) return false;
 	const anyPermitted = role === ANY_LOGGED_IN;
-	if (anyPermitted)
-		return true;
+	if (anyPermitted) return true;
 	const hasActualRole = model.roles.includes(role);
 	return hasActualRole;
 }
@@ -36,7 +37,7 @@ export interface RoleGuarded {
 }
 
 export function userMayAccess(model: MaybeModel, guarded: RoleGuarded): boolean {
-	return userHasRole(model, guarded.permission)
+	return userHasRole(model, guarded.permission);
 }
 
 export function getErrorMessage(error: unknown) {

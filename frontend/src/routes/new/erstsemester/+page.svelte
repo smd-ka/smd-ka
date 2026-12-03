@@ -11,7 +11,11 @@
 	import dayjs from 'dayjs';
 	import Fa from 'svelte-fa';
 
-	export let data: PageData;
+	interface Props {
+		data: PageData;
+	}
+
+	let { data }: Props = $props();
 	const { now, semester, erstsemester_events } = data;
 	const lectureStart = dayjs(semester.lectureStart).format('DD.MM.YYYY');
 
@@ -66,17 +70,18 @@
 		BREAKS = 'breaks'
 	}
 	// Svelte-reactive for debugging
-	let programMode: Mode =
+	let programMode: Mode = $state(
 		erstsemester_events.length > 0
 			? Mode.ERSTI
 			: semester.lectureStart <= now
 				? Mode.MAIN
 				: isCurrent
 					? Mode.PROMISED
-					: Mode.BREAKS;
+					: Mode.BREAKS
+	);
 
 	// Svelte-reactive for debugging
-	$: eventsShown = programMode === Mode.ERSTI && erstsemester_events.length > 0;
+	let eventsShown = $derived(programMode === Mode.ERSTI && erstsemester_events.length > 0);
 </script>
 
 <main class="main">

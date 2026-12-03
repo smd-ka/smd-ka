@@ -1,10 +1,10 @@
 type ChurchInfo = {
-	name: string,
-	url: string,
-	timings: string,
-	location: string,
-	attenderNumber: string,
-	comment?: string,
+	name: string;
+	url: string;
+	timings: string;
+	location: string;
+	attenderNumber: string;
+	comment?: string;
 };
 
 export const RecommendedChurches: ChurchInfo[] = [
@@ -30,7 +30,8 @@ export const RecommendedChurches: ChurchInfo[] = [
 		timings: 'Sonntag, 11:00 Uhr',
 		location: 'Innenstadt-West; Amalienstraße 77',
 		attenderNumber: 'ca. 50 Personen',
-		comment: 'Zwei Formate, jeweils im Wechsel: Storytelling (in Kleingruppen) und Kirchengottesdienst'
+		comment:
+			'Zwei Formate, jeweils im Wechsel: Storytelling (in Kleingruppen) und Kirchengottesdienst'
 	},
 	{
 		name: 'International Christian Fellowship (ICF)',
@@ -38,7 +39,8 @@ export const RecommendedChurches: ChurchInfo[] = [
 		timings: 'Sonntag, 9:30 Uhr, 11:15 Uhr und 18:30 Uhr',
 		location: 'Grünwinkel; Griesbachstraße 10b',
 		attenderNumber: 'ca. 300 Personen je Gottesdienst',
-		comment: 'Nach dem etwas jugendlicher gestalteten Abendgottesdienst trifft sich immer die Young-Adults-Community.'
+		comment:
+			'Nach dem etwas jugendlicher gestalteten Abendgottesdienst trifft sich immer die Young-Adults-Community.'
 	},
 	{
 		name: 'Landeskirchliche Gemeinschaft (LkG)',
